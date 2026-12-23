@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="logo.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" href="footer_logo.png" media="(prefers-color-scheme: dark)">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<title>About Us & Contact - Market Guru HP</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mobile-responsive.css">
+<style>
+          :root {
+      --primary: #F97316;
+      --primary-hover: #EA580C;
+      --secondary: #FF7A00;
+      --navy: #0F2B6E;
+      --charcoal: #1E293B;
+      --text: #1E293B;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+      --muted: #64748B;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --blue-light: #F1F5F9;
+    }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAVBAR */
+    .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 10000;
+      border-bottom: 1.5px solid rgba(15, 43, 110, 0.08);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+      transition: all 0.3s ease;
+    }
+
+    .nav-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      height: auto;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      margin-right: 40px;
+      height: 80px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.02);
+    }
+
+    .logo img {
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .nav-links a {
+      color: var(--charcoal);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a svg {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      background: var(--blue-light);
+    }
+
+    .nav-links a:hover svg {
+      color: var(--primary);
+    }
+
+    .nav-links a.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .nav-links a.active svg {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-outline-white {
+      border: 2px solid var(--charcoal);
+      color: var(--charcoal);
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: transparent;
+    }
+
+    .btn-outline-white:hover {
+      background: var(--charcoal);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 43, 110, 0.2);
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+      z-index: 101;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background: var(--charcoal);
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+
+    @media(max-width: 800px) {
+      .nav-main {
+        justify-content: space-between;
+        height: 91px;
+      }
+
+      .logo {
+        margin-right: 0;
+        height: 80px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 91px;
+        left: 0;
+        right: 0;
+        background: #FFFFFF;
+        padding: 20px;
+        gap: 12px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        border-top: 1px solid var(--border);
+        z-index: 9999;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-main {
+        position: relative !important;
+      }
+      .nav-actions {
+        display: flex !important;
+        position: absolute !important;
+        right: 16px !important;
+        left: auto !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        z-index: 10001 !important;
+        width: auto !important;
+        gap: 0 !important;
+        margin: 0 !important;
+      }
+      .nav-actions button:not(.nav-account-circle) {
+        display: none !important;
+      }
+      .nav-account-circle {
+        display: flex !important;
+        margin: 0 !important;
+      }
+      .menu-toggle {
+        display: flex !important;
+        position: absolute !important;
+        right: 64px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        z-index: 10001 !important;
+      }
+
+      .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+      }
+
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+    }
+
+  
+
+  /* BREADCRUMB */
+  .breadcrumb { background: var(--bg); border-bottom: 1px solid var(--border); padding: 0 20px; font-size: 13px; color: var(--muted); }
+  .breadcrumb a { color: var(--primary); }
+  .breadcrumb-inner { max-width: 1280px; margin: 0 auto; }
+
+  /* HERO */
+  .about-hero { background: linear-gradient(135deg, var(--charcoal), var(--navy)); color: #fff; padding: 80px 20px; text-align: center; }
+  .about-hero h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 48px; font-weight: 800; margin-bottom: 16px; }
+  .about-hero h1 span { color: var(--primary); }
+  .about-hero p { color: #99aacc; font-size: 16px; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+  /* MAIN WRAPPER */
+  .main-inner { max-width: 1100px; margin: 60px auto; padding: 0 20px; }
+
+  /* VALUES */
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 700; text-align: center; margin-bottom: 40px; }
+  .section-title span { color: var(--primary); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 80px; }
+  .value-card { background: var(--bg); border-radius: 12px; padding: 24px; text-align: center; border: 1.5px solid var(--border); }
+  .value-icon { font-size: 40px; margin-bottom: 16px; }
+  .value-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .value-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ABOUT CO & CONTACT FORM SPLIT */
+  .split-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: start; margin-bottom: 80px; }
+  .company-info h3 { font-size: 24px; font-weight: 700; margin-bottom: 16px; }
+  .company-info p { font-size: 14px; line-height: 1.6; color: var(--muted); margin-bottom: 16px; }
+  
+  .contact-box { background: var(--white); border-radius: 16px; border: 1.5px solid var(--border); padding: 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.05); }
+  .contact-box h3 { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .field input, .field textarea { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; transition: border-color 0.2s; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--primary); }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .btn-submit { width: 100%; padding: 12px; background: var(--primary); color: #1A1A2E; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn-submit:hover { background: var(--primary-hover); }
+
+  /* SHOWROOM LIST */
+  .showroom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .showroom-card { border: 1.5px solid var(--border); border-radius: 10px; padding: 20px; background: var(--white); }
+  .showroom-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .showroom-detail { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+
+  /* FOOTER */
+  .footer { background: var(--charcoal); padding: 40px 20px 20px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 0; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 30px; }
+  .footer-col-brand .logo { display: block; margin-bottom: 20px; height: 80px; }
+  .footer-col-brand .logo img { height: 100%; width: auto; display: block; }
+  .footer-copyright { font-size: 13px; line-height: 1.8; color: #8a9abf; font-weight: 500; margin-top: 10px; }
+  
+  .footer-col h4 { font-size: 16px; font-weight: 600; color: var(--primary); margin-bottom: 20px; font-family: 'Inter', sans-serif; }
+  .footer-col a { display: block; font-size: 16px; color: #e0e5eb; margin-bottom: 12px; transition: color 0.2s; font-weight: 500; }
+  .footer-col a:hover { color: var(--primary); }
+  
+  .quick-links-split { display: flex; gap: 30px; }
+  .ql-divider { width: 1px; background: var(--primary); opacity: 0.5; }
+  .ql-col { display: flex; flex-direction: column; }
+
+  .footer-contact .contact-item { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .footer-contact .contact-icon { width: 20px; height: 20px; stroke: var(--primary); flex-shrink: 0; }
+  .footer-contact .contact-item a { margin-bottom: 0; font-size: 15px; color: #fff; font-weight: 500; letter-spacing: 0.5px; }
+  
+  .footer-bottom-bar { 
+    background: #333; 
+    border-radius: 40px; 
+    padding: 12px 24px; 
+    display: flex; justify-content: space-between; align-items: center;
+    color: #bbb; font-size: 13px; font-weight: 500;
+  }
+  .fbb-left { display: flex; align-items: center; gap: 16px; }
+  .fbb-connect-text { font-size: 15px; font-weight: 500; color: #fff; font-family: 'Inter', sans-serif; letter-spacing: 0.5px; }
+  .fbb-socials { display: flex; gap: 12px; }
+  .fbb-socials a {
+    display: flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #fff; color: #111;
+    transition: all 0.3s ease;
+  }
+  .fbb-socials a:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+  .fbb-socials svg { width: 16px !important; height: 16px !important; fill: currentColor; }
+  
+  .fbb-links { display: flex; gap: 8px; align-items: center; }
+  .fbb-links a { color: #bbb; text-decoration: none; transition: color 0.2s; font-size: 13px; font-weight: 600; }
+  .fbb-links a:hover { color: var(--white); }
+  
+  @media(max-width: 800px) {
+    .footer-bottom-bar { flex-direction: column; gap: 16px; border-radius: 16px; text-align: center; }
+    .fbb-left { flex-direction: column; gap: 10px; }
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    z-index: 101;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--charcoal);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+  }
+
+  @media(max-width: 768px) {
+    .nav-main {
+      justify-content: space-between;
+      height: auto; padding: 0 20px;
+      position: relative;
+    }
+    .logo {
+      margin-right: 0;
+      height: 80px;
+    }
+    .logo img {
+      transform: scale(1.1) translateX(0);
+    }
+    .menu-toggle {
+      display: flex;
+    }
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      padding: 20px;
+      gap: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      border-top: 1px solid var(--border);
+      z-index: 99;
+    }
+    .nav-links.active {
+      display: flex;
+    }
+    .nav-actions {
+      display: none;
+      width: 100%;
+      position: absolute;
+      top: 250px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      padding: 10px 20px 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      z-index: 98;
+      border-top: 1px solid var(--border);
+      justify-content: center;
+    }
+    .nav-actions.active {
+      display: flex;
+    }
+    
+    .menu-toggle.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 6px);
+    }
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -6px);
+    }
+
+    .about-hero h1 {
+      font-size: 36px;
+    }
+    .main-inner {
+      margin: 40px auto;
+    }
+    .grid-3 {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .split-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .showroom-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .quick-links-split {
+      flex-direction: column;
+      gap: 16px;
+    }
+    .ql-divider {
+      display: none;
+    }
+  }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 24px; right: 24px; z-index: 9999; background: var(--charcoal); color: #fff; padding: 14px 20px; border-radius: 10px; font-size: 14px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.3); transform: translateY(100px); transition: transform 0.3s ease; border-left: 4px solid var(--primary); }
+  .toast.show { transform: translateY(0); }
+
+/* Account Sidebar Styles */
+.nav-account-circle {
+  width: 42px; height: 42px; border-radius: 50%; 
+  background: rgba(249, 115, 22, 0.15); 
+  border: 2px solid var(--primary); 
+  display: flex; align-items: center; justify-content: center; 
+  font-size: 18px; color: var(--primary); 
+  cursor: pointer; transition: all 0.2s; margin-left: 10px;
+}
+.nav-account-circle:hover { 
+  background: rgba(249, 115, 22, 0.25);
+}
+
+.account-sidebar-overlay {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.5); z-index: 9999;
+  opacity: 0; visibility: hidden; transition: 0.3s;
+}
+.account-sidebar-overlay.open { opacity: 1; visibility: visible; }
+.account-sidebar {
+  position: fixed; top: 0; right: -400px; width: 400px; height: 100vh;
+  background: #fff; z-index: 10000; box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+  transition: right 0.3s ease; display: flex; flex-direction: column;
+}
+.account-sidebar.open { right: 0; }
+.as-header { padding: 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.as-header h2 { font-size: 18px; font-weight: 700; color: #1e293b; margin: 0; }
+.as-close { background: transparent; border: none; font-size: 28px; cursor: pointer; color: #64748b; line-height: 1; padding: 0; margin: 0; }
+.as-body { padding: 24px; flex: 1; overflow-y: auto; }
+/* Logged out */
+.as-login-view p { font-size: 14px; color: #64748b; margin-bottom: 24px;}
+.as-btn { width: 100%; padding: 14px; background: #f97316; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.2s; text-align: center; display: block; text-decoration: none;}
+.as-btn:hover { background: #ea580c; }
+/* Logged in */
+.as-user-info { display: flex; align-items: center; gap: 16px; margin-bottom: 30px; }
+.as-avatar { width: 50px; height: 50px; border-radius: 50%; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; color: #10b981;}
+.as-user-details h4 { font-size: 16px; font-weight: 700; color: #1e293b; margin-bottom: 4px; margin-top: 0;}
+.as-user-details p { font-size: 14px; color: #64748b; margin: 0;}
+.as-edit-btn { margin-left: auto; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #3b82f6;}
+.as-section-title { font-size: 12px; color: #10b981; font-weight: 800; text-transform: uppercase; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #10b981;}
+.as-menu { list-style: none; padding: 0; margin: 0 0 24px 0;}
+.as-menu li a { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid #f1f5f9; color: #1e293b; font-weight: 600; text-decoration: none; font-size: 15px; }
+.as-menu li a:hover { color: #f97316; }
+@media(max-width: 480px) { .account-sidebar { width: 100%; right: -100%; } }
+</style>
+<link rel="stylesheet" href="account-sidebar-shared.css">
+</head>
+<body>
+
+
+  <style>
+    .launch-banner {
+      background: var(--charcoal, #1E293B);
+      color: #fff;
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      position: relative;
+      z-index: 10000;
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+    .launch-banner .desktop-text {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+    }
+    .launch-banner .mobile-marquee {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .launch-banner {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+      .launch-banner .desktop-text {
+        display: none;
+      }
+      .launch-banner .mobile-marquee {
+        display: inline-block;
+        padding-left: 100%;
+        animation: marquee 15s linear infinite;
+      }
+      @keyframes marquee {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(-100%, 0); }
+      }
+    }
+  </style>
+  <div class="launch-banner" id="globalTopBanner">
+    <div class="desktop-text">🎉 We have just launched! Customers & Dealers can enjoy FREE listings and a hassle-free buy process.</div>
+    <div class="mobile-marquee">🎉 We have just launched! Customers & Dealers can enjoy FREE listings and a hassle-free buy process.</div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-main">
+      <a href="index.html" class="logo" id="brand-logo">
+        <img src="logo.png" alt="Market Guru HP Logo">
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link-home"> Home</a>
+        <a href="buy-cars.html" class="nav-link-buy">Buy Cars</a>
+        <a href="sell.html" class="nav-link-sell">Sell Cars</a>
+        <a href="about.html" class="nav-link-about active">About</a>
+      </div>
+      <div class="nav-actions" id="nav-actions">
+        <button onclick="openWishlistModal()" style="background: transparent; border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-right: 8px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F43F5E" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          Wishlist
+        </button>
+        <button class="nav-account-circle" id="nav-account-btn" aria-label="Account">👤</button>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+
+
+<section class="about-hero">
+  <h1>About <span>Market Guru HP</span></h1>
+  <p>Gujarat's premier automotive information and certified pre-owned car sales platform. Empowering buyers and sellers with transparency and trust since 2017.</p>
+</section>
+
+<div class="main-inner">
+  <!-- CORE VALUES -->
+  <div class="section-title">Our Core <span>Values</span></div>
+  <div class="grid-3">
+    <div class="value-card">
+      <div class="value-icon">🔗</div>
+      <div class="value-title">We're a Platform, Not a Dealer</div>
+      <div class="value-desc">Market Guru HP is a marketplace. We connect buyers with verified sellers and dealers across Gujarat — we don't own, buy, or sell any cars ourselves.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🎥</div>
+      <div class="value-title">Influencer-Power Visibility</div>
+      <div class="value-desc">Hiren Patel (HP Bhai) reviews listed cars on Instagram Reels, YouTube, and Facebook — giving your listing a reach of 9.3 Lakh+ engaged car buyers.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🛡️</div>
+      <div class="value-title">Transparent, Honest Listings</div>
+      <div class="value-desc">Every listing must include accurate km, ownership history, and condition. We uphold transparency so buyers can make confident, informed decisions.</div>
+    </div>
+  </div>
+
+  <!-- ABOUT & CONTACT SPLIT -->
+  <div class="split-grid" id="contact">
+    <div class="company-info">
+      <h3>The Market Guru HP Story</h3>
+      <p>Market Guru HP started in Vadodara with a clear mission: to bring trust and transparency to Gujarat's pre-owned car market. Hiren Patel (popularly known as HP Bhai) built a massive social media following by being radically honest about cars — reviewing every detail on camera, calling out meter tampering, accident history, and hidden flaws.</p>
+      <p>Today, we're a full-fledged digital marketplace connecting buyers with dealers and private sellers across Vadodara, Ahmedabad, Surat, Rajkot, and all of Gujarat. <strong>We are not a car dealer.</strong> We are a platform — a mediator — between HP Bhai's trusted audience and Gujarat's best car sellers.</p>
+
+      <h3 style="margin-top: 30px; margin-bottom: 16px;">Our Social Reach</h3>
+      <div class="showroom-grid">
+        <div class="showroom-card">
+          <div class="showroom-title">📸 Instagram</div>
+          <div class="showroom-detail">566k+ Followers</div>
+          <div class="showroom-detail">@marketguruhp</div>
+        </div>
+        <div class="showroom-card">
+          <div class="showroom-title">📺 YouTube</div>
+          <div class="showroom-detail">70k+ Subscribers</div>
+          <div class="showroom-detail">Market Guru HP</div>
+        </div>
+        <div class="showroom-card">
+          <div class="showroom-title">📱 Facebook</div>
+          <div class="showroom-detail">300k+ Reach</div>
+          <div class="showroom-detail">Market Guru HP</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <div class="contact-box">
+      <h3>Get In Touch</h3>
+      <form id="contactForm" onsubmit="handleContactSubmit(event)">
+        <div class="field">
+          <label>Your Name *</label>
+          <input type="text" id="contactName" placeholder="e.g. Raj Shah" required>
+        </div>
+        <div class="field">
+          <label>Mobile Number *</label>
+          <input type="tel" id="contactMobile" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="contactEmail" placeholder="e.g. raj@example.com">
+        </div>
+        <div class="field">
+          <label>Your Message *</label>
+          <textarea id="contactMessage" placeholder="How can we help you?" required></textarea>
+        </div>
+        <button class="btn-submit" type="submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+  <footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col-brand">
+        <a href="index.html" class="logo" id="footer-brand-logo">
+          <img src="footer_logo.png" alt="Market Guru HP Logo">
+        </a>
+        <div class="footer-copyright">
+          &copy; 2026 Market Guru HP.<br>
+          All rights reserved in favour of Market Guru HP.
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick guide links</h4>
+        <div class="quick-links-split">
+          <div class="ql-col">
+            <a href="buy-cars.html">Buy Vehicle</a>
+            <a href="sell.html">Sell Vehicles</a>
+          </div>
+          <div class="ql-divider"></div>
+          <div class="ql-col">
+            <a href="about.html">About us</a>
+            <a href="login.html">Account</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contact Us</h4>
+        <div class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <a href="mailto:support@marketguruhp.in">support@marketguruhp.in</a>
+        </div>
+        <div class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <a href="tel:9978161760">9978161760</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <div class="fbb-left">
+        <div class="fbb-connect-text">Connect with us :</div>
+        <div class="fbb-socials">
+          <a href="https://www.facebook.com/marketguruhp" target="_blank" rel="noopener noreferrer" class="facebook" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/marketguruhp" target="_blank" rel="noopener noreferrer" class="instagram" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@marketguruhp" target="_blank" rel="noopener noreferrer" class="youtube" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 00-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 00-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 002.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.002 3.002 0 002.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://wa.me/919978161760" target="_blank" rel="noopener noreferrer" class="whatsapp" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="fbb-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <span>|</span>
+        <a href="terms-of-service.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="cars-data.js"></script>
+<script>
+// Responsive Navbar Toggle
+document.addEventListener('DOMContentLoaded', () => {
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  const navActions = document.querySelector('.nav-actions');
+  if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      if (navLinks) navLinks.classList.toggle('active');
+      if (navActions) navActions.classList.toggle('active');
+    });
+  }
+});
+
+  function handleContactSubmit(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('contactName').value.trim();
+    const mobile = document.getElementById('contactMobile').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const message = document.getElementById('contactMessage').value.trim();
+
+    if (!name || !mobile || !message) {
+      showToast('⚠️ Please fill out all required fields.');
+      return;
+    }
+
+    // Save message to mock DB enquiries
+    mgDB.addEnquiry({
+      name: name,
+      mobile: mobile,
+      car: 'General Contact Query',
+      query: `${message} (Email: ${email || 'none'})`
+    });
+
+    document.getElementById('contactForm').reset();
+    showToast('✉️ Message sent! We will contact you shortly.');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // Dynamic login state update
+  function checkLoginState() {
+    const currentUser = localStorage.getItem('mg_current_user');
+    const loginLink = document.getElementById('nav-login-link');
+    const loginBtn = document.getElementById('nav-login-btn');
+    if (currentUser && loginLink && loginBtn) {
+      let initials = '👤';
+      try {
+        const userObj = JSON.parse(currentUser);
+        const name = userObj.name || '';
+        if (name) {
+          const parts = name.split(' ');
+          if (parts.length > 1) {
+            initials = (parts[0][0] + parts[1][0]).toUpperCase();
+          } else {
+            initials = name.substring(0, 2).toUpperCase();
+          }
+        }
+      } catch(e) {}
+      
+      loginLink.href = 'customer-dashboard.html';
+      loginLink.innerHTML = `
+        <div style="width: 42px; height: 42px; border-radius: 50%; background: rgba(249, 115, 22, 0.15); border: 2px solid var(--primary); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: var(--primary); text-transform: uppercase; transition: all 0.2s;">
+          ${initials}
+        </div>
+      `;
+    }
+
+    if (currentUser) {
+      const loginLinks = document.querySelectorAll('a[href="login.html"]');
+      loginLinks.forEach(link => {
+        if (link.id !== 'nav-login-link') {
+          link.href = 'customer-dashboard.html';
+          const btn = link.querySelector('button');
+          if (btn) {
+            if (btn.textContent.trim().toLowerCase() === 'login') {
+              btn.textContent = 'Dashboard';
+            }
+          } else {
+            if (link.textContent.includes('Login / Register')) {
+              link.textContent = 'My Dashboard';
+            }
+          }
+        }
+      });
+    }
+  }
+  checkLoginState();
+</script>
+
+<!-- ACCOUNT SIDEBAR -->
+<div class="account-sidebar-overlay" id="as-overlay"></div>
+<div class="account-sidebar" id="account-sidebar">
+  <div class="as-header">
+    <h2 id="as-title">My Account</h2>
+    <button class="as-close" id="as-close-btn">&times;</button>
+  </div>
+  <div class="as-body" id="as-body">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const accountBtn = document.getElementById('nav-account-btn');
+    const asSidebar = document.getElementById('account-sidebar');
+    const asOverlay = document.getElementById('as-overlay');
+    const asClose = document.getElementById('as-close-btn');
+    const asBody = document.getElementById('as-body');
+    const asTitle = document.getElementById('as-title');
+
+    function openSidebar() {
+      if(asSidebar) asSidebar.classList.add('open');
+      if(asOverlay) asOverlay.classList.add('open');
+      renderSidebar();
+    }
+    function closeSidebar() {
+      if(asSidebar) asSidebar.classList.remove('open');
+      if(asOverlay) asOverlay.classList.remove('open');
+    }
+
+    if (accountBtn) accountBtn.addEventListener('click', openSidebar);
+    if (asClose) asClose.addEventListener('click', closeSidebar);
+    if (asOverlay) asOverlay.addEventListener('click', closeSidebar);
+
+    function renderSidebar() {
+      const currentUser = localStorage.getItem('mg_current_user');
+      const mobile = localStorage.getItem('mg_current_user_mobile') || '';
+      
+      if (currentUser && currentUser !== 'Guest User') {
+        asTitle.textContent = 'My Account';
+        asBody.innerHTML = `
+          <div class="as-user-info">
+            <div class="as-avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+            <div class="as-user-details">
+              <h4>${currentUser}</h4>
+              <p>${mobile}</p>
+            </div>
+            <button class="as-edit-btn" onclick="window.location='customer-dashboard.html'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></button>
+          </div>
+          <div class="as-section-title">SELL CAR</div>
+          <ul class="as-menu">
+            <li><a href="customer-dashboard.html">View My Ad <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+            <li><a href="sell.html">Post a New Ad <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+            <li><a href="customer-dashboard.html">Dashboard <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+          </ul>
+          <ul class="as-menu">
+            <li><a href="#" id="as-logout-btn">Logout <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg></a></li>
+          </ul>
+        `;
+        document.getElementById('as-logout-btn').addEventListener('click', (e) => {
+           e.preventDefault();
+           localStorage.removeItem('mg_current_user');
+           localStorage.removeItem('mg_current_user_mobile');
+           localStorage.removeItem('mg_current_user_type');
+           closeSidebar();
+           window.location.reload();
+        });
+      } else {
+        asTitle.textContent = 'Login or Register';
+        asBody.innerHTML = `
+<div class="tabs">
+          <style>
+            input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear, input[type="password"]::-webkit-contacts-auto-fill-button, input[type="password"]::-webkit-credentials-auto-fill-button { display: none !important; }
+          </style>
+          <div class="tab active" id="tab-login" onclick="switchTab('login')">Login</div>
+        <div class="tab" id="tab-register" onclick="switchTab('register')">Register</div>
+      </div>
+
+      <!-- LOGIN PANEL -->
+      <div class="form-panel active" id="panel-login">
+            <div class="role-select">
+              <div class="role-pill active" onclick="selectRole(this,'individual')"
+                style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="color: inherit;">
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88a9.947 9.947 0 0 1 12.28 0C16.43 19.18 14.03 20 12 20z" />
+                </svg>
+                Individual
+              </div>
+              <div class="role-pill" onclick="selectRole(this,'dealer')"
+                style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="color: inherit;">
+                  <path
+                    d="M12 7V3H2v18h20V7H12zm-2 12H4v-2h6v2zm0-4H4v-2h6v2zm0-4H4V9h6v2zm10 8h-8V9h8v10zm-2-8h-4v2h4v-2zm0 4h-4v2h4v-2z" />
+                </svg>
+                Dealer
+              </div>
+            </div>
+            
+
+
+            <div class="field">
+              <label id="login-label">Mobile Number / Email</label>
+              <div class="mobile-input-container">
+                <div class="country-code" id="login-country-code">
+                  <span>+91</span>
+                </div>
+                <input type="text" placeholder="Mobile Number or Email" id="loginMobile" oninput="if(!this.value.includes('@') && !/[a-zA-Z]/.test(this.value)) { this.value = this.value.replace(/\D/g, '').slice(0, 10); }">
+              </div>
+            </div>
+            
+            <div class="field">
+              <label>Password</label>
+              <div style="position: relative;">
+                <input type="password" placeholder="Enter your password" id="loginPwd" style="padding-right: 40px; width: 100%;">
+                <span onclick="window.togglePasswordVisibility('loginPwd', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #64748b; display: flex;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </span>
+              </div>
+            </div>
+            
+            <div class="field-row">
+              <label class="remember"><input type="checkbox"> Remember me</label>
+              <span class="forgot" onclick="showForgotPassword()">Forgot Password?</span>
+            </div>
+
+            <button class="btn-login" id="btnLoginMain" onclick="verifyLoginPassword()">Sign In →</button>
+            
+            <div class="divider" style="margin: 20px 0;"><span>OR</span></div>
+            <button class="btn-google" onclick="loginWithGoogle()" style="margin-bottom: 10px;">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              Sign in with Google
+            </button>
+
+          <p style="text-align:center; margin-top: 24px; font-size: 14px; color: #64748b;">
+            Don't have an account? <a href="#" onclick="switchTab('register')"
+              style="color:var(--primary-hover);font-weight:600;text-decoration:underline;">Register free</a>
+          </p>
+        </div>
+
+      <!-- REGISTER PANEL -->
+      <div class="form-panel" id="panel-register">
+            <div class="role-select">
+              <div class="role-pill active" onclick="selectRole(this,'individual')"
+                style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="color: inherit;">
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88a9.947 9.947 0 0 1 12.28 0C16.43 19.18 14.03 20 12 20z" />
+                </svg>
+                Individual
+              </div>
+              <div class="role-pill" onclick="selectRole(this,'dealer')"
+                style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="color: inherit;">
+                  <path
+                    d="M12 7V3H2v18h20V7H12zm-2 12H4v-2h6v2zm0-4H4v-2h6v2zm0-4H4V9h6v2zm10 8h-8V9h8v10zm-2-8h-4v2h4v-2zm0 4h-4v2h4v-2z" />
+                </svg>
+                Dealer
+              </div>
+            </div>
+
+            <!-- INDIVIDUAL FIELDS -->
+            <div id="reg-fields-individual">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="field"><label>First Name</label><input type="text" id="regFName" oninput="checkDealerReminder()" placeholder="Raj"></div>
+                <div class="field"><label>Last Name</label><input type="text" id="regLName" placeholder="Shah"></div>
+              </div>
+            </div>
+
+            <!-- DEALER FIELDS -->
+            <div id="reg-fields-dealer" style="display:none;">
+              <div class="field"><label>Dealership Name</label><input type="text" id="regDealerName"
+                  placeholder="Market Guru Motors"></div>
+              <div class="field"><label>Address</label><input type="text" id="regAddress" placeholder="123 Main St">
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="field">
+                  <label>State</label>
+                  <select id="regState"
+                    style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;">
+                    <option value="Gujarat" selected>Gujarat</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Haryana">Haryana</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="West Bengal">West Bengal</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="field"><label>City</label><input type="text" id="regCity" placeholder="Vadodara"></div>
+              </div>
+            </div>
+
+            <!-- SHARED -->
+            <div class="field">
+              <label>Mobile Number</label>
+              <div class="mobile-input-container">
+                <div class="country-code">
+                  <span>+91</span>
+                </div>
+                <input type="tel" maxlength="10" oninput="if(this.value.length > 10) this.value = this.value.slice(0, 10);" id="regMobile" placeholder="XXXXXX XXXXX">
+              </div>
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input type="email" id="regEmail" placeholder="user@example.com">
+            </div>
+            <div class="field">
+              <label>Password</label>
+              <div style="position: relative;">
+                <input type="password" id="regPwd" placeholder="Create a strong password" style="padding-right: 40px; width: 100%;">
+                <span onclick="window.togglePasswordVisibility('regPwd', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #64748b; display: flex;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <button class="btn-login" onclick="registerUser()">Create Account →</button>
+        </div>
+
+      <!-- FORGOT PASSWORD PANEL -->
+      <div class="form-panel" id="panel-forgot" style="display:none; padding: 20px;">
+        <div id="forgot-step-1">
+          <h4 style="margin-bottom: 16px;">Reset Password</h4>
+          <div class="field">
+            <label>Registered Mobile Number</label>
+            <div class="mobile-input-container">
+              <div class="country-code"><span>+91</span></div>
+              <input type="tel" id="forgotMobile" maxlength="10" placeholder="XXXXXX XXXXX" oninput="if(this.value.length > 10) this.value = this.value.slice(0, 10);">
+            </div>
+          </div>
+          <div class="field">
+            <label>Registered Email</label>
+            <input type="email" id="forgotEmail" placeholder="user@example.com">
+          </div>
+          <button class="btn-login" onclick="sendForgotPassword()">Send Reset Password &rarr;</button>
+          <div class="switch-note"><a onclick="closeForgotPassword()">&larr; Back to Login</a></div>
+        </div>
+        <div id="forgot-step-2" style="display:none;">
+          <h4 style="margin-bottom: 16px;">Verify & Reset Password</h4>
+          <div class="field">
+            <label>Temporary Password</label>
+            <input type="text" id="forgotTempPwd" placeholder="MGH-XXXX-XXXX">
+            <small style="color: #64748b; margin-top: 4px; display: block;">Check your email for the temporary password.</small>
+          </div>
+          <div class="field">
+            <label>New Password</label>
+            <div style="position: relative;">
+              <input type="password" id="forgotNewPwd" placeholder="Enter new password" style="padding-right: 40px; width: 100%;">
+              <span onclick="window.togglePasswordVisibility('forgotNewPwd', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #64748b; display: flex;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Re-enter New Password</label>
+            <div style="position: relative;">
+              <input type="password" id="forgotConfirmPwd" placeholder="Re-enter new password" style="padding-right: 40px; width: 100%;">
+              <span onclick="window.togglePasswordVisibility('forgotConfirmPwd', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #64748b; display: flex;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+            </div>
+          </div>
+          <button class="btn-login" onclick="resetPassword()">Reset Password &rarr;</button>
+          <div class="switch-note"><a onclick="closeForgotPassword()">&larr; Back to Login</a></div>
+        </div>
+      </div>
+        `;
+        }
+      }
+    });
+
+        window.switchTab = function(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.getElementById('panel-' + tab).classList.add('active');
+    }
+    
+    window.togglePasswordVisibility = function(inputId, iconSpan) {
+        const input = document.getElementById(inputId);
+        if (input) {
+            if (input.type === 'password') {
+                input.type = 'text';
+                iconSpan.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
+            } else {
+                input.type = 'password';
+                iconSpan.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+            }
+        }
+    }
+    
+    let currentRole = 'individual';
+    window.checkDealerReminder = function() {
+      if (!dealerReminderShown) {
+        showToast('💡 Are you a Dealer? Please choose to register as a Dealer for more features!');
+        dealerReminderShown = true;
+      }
+    }
+
+    window.selectRole = function(el, role) {
+      const panel = el.closest('.form-panel');
+      panel.querySelectorAll('.role-pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+
+      if (panel.id === 'panel-register') {
+        currentRole = role;
+        document.getElementById('reg-fields-individual').style.display = role === 'individual' ? 'block' : 'none';
+        document.getElementById('reg-fields-dealer').style.display = role === 'dealer' ? 'block' : 'none';
+      } else if (panel.id === 'panel-login') {
+        currentRole = role;
+        const loginLabel = document.getElementById('login-label');
+        const loginInput = document.getElementById('loginMobile');
+        if (loginLabel && loginInput) {
+            if (role === 'individual') {
+                loginLabel.textContent = 'Mobile Number / Email';
+                loginInput.placeholder = 'Enter Mobile Number or Email';
+            } else {
+                loginLabel.textContent = 'Dealer Mobile / Email';
+                loginInput.placeholder = 'Enter Dealership Mobile or Email';
+            }
+        }
+      }
+    }
+
+    window.cleanMobile = function(value) {
+      if (typeof value === 'string' && (value.includes('@') || value.toLowerCase() === 'admin')) return value.trim();
+      const digits = String(value || '').replace(/\D/g, '');
+      return digits.startsWith('91') && digits.length === 12 ? digits.slice(2) : digits;
+    }
+
+    window.loginWithGoogle = function() {
+      const client_id = '562009513507-a4f15u9520900evihcr2hkr48p86qt2m.apps.googleusercontent.com';
+      if (!window.google || !window.google.accounts) {
+        const script = document.createElement('script');
+        script.src = "https://accounts.google.com/gsi/client";
+        script.onload = () => initiateCustomGoogleLogin(client_id);
+        document.head.appendChild(script);
+      } else {
+        initiateCustomGoogleLogin(client_id);
+      }
+    }
+
+    window.initiateCustomGoogleLogin = function(client_id) {
+        const client = window.google.accounts.oauth2.initTokenClient({
+            client_id: client_id,
+            scope: 'https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile',
+            callback: (tokenResponse) => {
+                if (tokenResponse && tokenResponse.access_token) {
+                    window.showToast('Fetching Google profile...');
+                    fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                        headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
+                    })
+                    .then(res => res.json())
+                    .then(profile => {
+                        if (profile && profile.email) {
+                            executeGoogleLogin(profile.email, profile.name);
+                        } else {
+                            window.showToast('❌ Failed to retrieve email from Google.');
+                        }
+                    })
+                    .catch(() => window.showToast('❌ Failed to fetch Google profile.'));
+                }
+            },
+        });
+        client.requestAccessToken();
+    }
+
+    window.decodeJwtResponse = function(token) {
+        let base64Url = token.split('.')[1];
+        let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        let jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+        return JSON.parse(jsonPayload);
+    }
+    
+    window.executeGoogleLogin = function(email) {
+      if (!mgDB.isBackendOnline()) {
+        showToast('Login service is unavailable.');
+        return;
+      }
+      showToast('🔐 Authenticating with Google...');
+      fetch(`${mgDB.getApiBase()}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ is_google_auth: true, email: email, role: currentRole })
+      })
+      .then(res => {
+        if (res.ok) return res.json();
+        return res.json().then(d => { throw new Error(d.message || 'Invalid credentials'); });
+      })
+      .then(data => {
+        if (data.status === 'success') {
+          localStorage.setItem('mg_current_user', data.user.name);
+          localStorage.setItem('mg_current_user_mobile', data.user.mobile || '');
+          localStorage.setItem('mg_current_user_email', data.user.email || '');
+          localStorage.setItem('mg_current_user_city', data.user.city || '');
+          localStorage.setItem('mg_current_user_type', data.user.type || currentRole);
+          showToast('✅ Google Login successful! Redirecting...');
+          setTimeout(redirectAfterLogin, 1200);
+        }
+      })
+      .catch(err => {
+        showToast('❌ Google Login failed: ' + err.message);
+      });
+    }
+
+    window.redirectAfterLogin = function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirectUrl = urlParams.get('redirect');
+      if (redirectUrl) {
+        window.location = redirectUrl;
+      } else {
+        const userType = localStorage.getItem('mg_current_user_type');
+        if (userType === 'admin') {
+          window.location = 'dashboard.html';
+        } else {
+          window.location = 'customer-dashboard.html';
+        }
+      }
+    }
+
+    window.executeLogin = function(id, pwd) {
+      const cleanId = window.cleanMobile(id);
+      if (!mgDB.isBackendOnline()) {
+        showToast('Login service is unavailable. Please start the server and try again.');
+        return;
+      }
+      if (mgDB.isBackendOnline()) {
+        showToast('🔐 Authenticating...');
+        fetch(`${mgDB.getApiBase()}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: cleanId, password: pwd, role: currentRole })
+        })
+          .then(res => {
+            if (res.ok) return res.json();
+            return res.json().then(d => { throw new Error(d.message || 'Invalid credentials'); });
+          })
+          .then(data => {
+            if (data.status === 'success') {
+              localStorage.setItem('mg_current_user', data.user.name);
+              localStorage.setItem('mg_current_user_mobile', data.user.mobile || cleanId);
+              localStorage.setItem('mg_current_user_email', data.user.email || '');
+              localStorage.setItem('mg_current_user_city', data.user.city || '');
+              localStorage.setItem('mg_current_user_type', data.user.type || data.user.role || currentRole);
+              showToast('✅ Login successful! Redirecting...');
+              setTimeout(redirectAfterLogin, 1200);
+            }
+          })
+          .catch(err => {
+            showToast(err.message);
+          });
+        return;
+      }
+
+      // Save credentials to mock session (Fallback)
+      let name = "Guest User";
+      let uType = currentRole === 'dealer' ? "dealer" : "private";
+      if (cleanId.toLowerCase() === 'admin' || ['9999999999', '9726177679', '6351281483', '9978161760'].includes(cleanId)) {
+        if (pwd === 'mkt@guruhp') {
+          name = "Super Admin";
+          uType = "admin";
+          localStorage.setItem('mg_current_user_mobile', cleanId);
+        } else {
+          showToast('❌ Incorrect Admin Password.');
+          return;
+        }
+      } else if (uType === 'dealer') {
+        const dealers = JSON.parse(localStorage.getItem('mg_dealers') || '[]');
+        const customers = JSON.parse(localStorage.getItem('mg_customers') || '[]');
+        const d = dealers.find(x => x.mobile === id || x.email === id || (id === '9876543210' && pwd === 'password123'));
+        if (id === '9876543210' && (pwd === 'password123')) {
+          name = "Market Guru Motors";
+          localStorage.setItem('mg_current_user_mobile', id);
+        } else if (d) {
+          if (d.password === pwd) {
+            name = d.dealership_name;
+            localStorage.setItem('mg_current_user_mobile', d.mobile);
+          } else {
+            window.showToast('❌ Incorrect password.');
+            return;
+          }
+        } else if (customers.some(x => x.mobile === id || x.email === id)) {
+           window.showToast('⚠️ This account is registered as an Individual. Please select Individual to login.');
+           return;
+        } else {
+          window.showToast('❌ Dealer details not found. Please register.');
+          return;
+        }
+      } else {
+        const customers = JSON.parse(localStorage.getItem('mg_customers') || '[]');
+        const dealers = JSON.parse(localStorage.getItem('mg_dealers') || '[]');
+        const c = customers.find(x => x.mobile === id || x.email === id);
+        if (c) {
+            if (c.password === pwd) {
+              name = c.name;
+              localStorage.setItem('mg_current_user_mobile', c.mobile);
+            } else {
+              window.showToast('❌ Incorrect password.');
+              return;
+            }
+        } else if (dealers.some(x => x.mobile === id || x.email === id)) {
+           window.showToast('⚠️ This account is registered as a Dealer. Please select Dealer to login.');
+           return;
+        } else {
+          window.showToast('❌ Details not found. Please register.');
+          return;
+        }
+      }
+      localStorage.setItem('mg_current_user', name);
+      localStorage.setItem('mg_current_user_type', uType);
+
+      showToast('✅ Login successful! Redirecting...');
+      setTimeout(redirectAfterLogin, 1500);
+    }
+
+
+
+    window.verifyLoginPassword = function() {
+      const id = window.cleanMobile(document.getElementById('loginMobile').value);
+      const pwd = document.getElementById('loginPwd').value;
+      if (!id || !pwd) { window.showToast('⚠️ Please enter Mobile number/Email and Password!'); return; }
+      if (!id.includes('@') && id.toLowerCase() !== 'admin' && id.length !== 10) {
+        window.showToast('⚠️ Mobile number must be exactly 10 digits!');
+        return;
+      }
+      window.executeLogin(id, pwd);
+    }
+
+    window.registerUser = function() {
+      const mobile = window.cleanMobile(document.getElementById('regMobile').value);
+      let uType = currentRole === 'dealer' ? 'dealer' : 'private';
+
+      let fName = '';
+      let lName = '';
+      let pwd = document.getElementById('regPwd').value;
+      let emailStr = document.getElementById('regEmail').value.trim();
+
+      let dealership_name = '';
+      let address = '';
+      let city = '';
+      let state = '';
+      
+      if (!mobile) { window.showToast('⚠️ Please enter Mobile number!'); return; }
+      if (mobile.length !== 10) { window.showToast('⚠️ Mobile number must be exactly 10 digits!'); return; }
+      if (!pwd) { window.showToast('⚠️ Please enter Password!'); return; }
+      if (!emailStr) { window.showToast('⚠️ Please enter Email!'); return; }
+
+      if (currentRole === 'individual') {
+        fName = document.getElementById('regFName').value.trim();
+        lName = document.getElementById('regLName').value.trim();
+        if (!fName) { showToast('⚠️ Please enter First Name!'); return; }
+      } else {
+        dealership_name = document.getElementById('regDealerName').value.trim();
+        fName = dealership_name;
+        address = document.getElementById('regAddress').value.trim();
+        city = document.getElementById('regCity').value.trim();
+        state = document.getElementById('regState').value;
+        if (!dealership_name || !address || !city) {
+          showToast('⚠️ Please fill all required Dealership details!');
+          return;
+        }
+      }
+
+      if (mgDB.isBackendOnline()) {
+        showToast('💾 Creating account...');
+        fetch(`${mgDB.getApiBase()}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fName: fName,
+            lName: lName,
+            mobile: mobile,
+            email: emailStr,
+            password: pwd,
+            account_type: uType,
+            dealership_name: dealership_name,
+            address: address,
+            city: city,
+            state: state
+          })
+        })
+          .then(res => {
+            if (res.ok) return res.json();
+            return res.json().then(d => { throw new Error(d.message || 'Registration failed'); });
+          })
+          .then(data => {
+            if (data.status === 'success') {
+              localStorage.setItem('mg_current_user', data.user.name);
+              localStorage.setItem('mg_current_user_mobile', data.user.mobile);
+              localStorage.setItem('mg_current_user_email', data.user.email || '');
+              localStorage.setItem('mg_current_user_city', data.user.city || '');
+              localStorage.setItem('mg_current_user_type', data.user.type);
+              showToast('✅ Account created! Redirecting...');
+              setTimeout(redirectAfterLogin, 1200);
+            }
+          })
+          .catch(err => {
+            showToast(err.message);
+          });
+        return;
+      }
+
+      // Fallback (Offline Mode)
+      const uName = currentRole === 'dealer' ? dealership_name : (fName + (lName ? ' ' + lName : ''));
+      if (uType === 'private') {
+        const customers = mgDB.getCustomers();
+        customers.push({
+          name: uName,
+          mobile: mobile,
+          city: '',
+          interests: '',
+          purchases: '0',
+          last: 'Today',
+          password: pwd
+        });
+        localStorage.setItem('mg_customers', JSON.stringify(customers));
+      } else {
+        const dealers = JSON.parse(localStorage.getItem('mg_dealers') || '[]');
+        dealers.push({
+          dealership_name: dealership_name,
+          address: address,
+          state: state,
+          city: city,
+          email: emailStr,
+          mobile: mobile,
+          password: pwd
+        });
+        localStorage.setItem('mg_dealers', JSON.stringify(dealers));
+      }
+
+      localStorage.setItem('mg_current_user', uName);
+      localStorage.setItem('mg_current_user_mobile', mobile);
+      localStorage.setItem('mg_current_user_type', uType);
+      showToast('✅ Account created (offline)! Redirecting...');
+      setTimeout(redirectAfterLogin, 1200);
+    }
+    window.showToast = function(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+window.showForgotPassword = function() {
+  const p1 = document.getElementById('panel-login');
+  const p2 = document.getElementById('panel-register');
+  const fp = document.getElementById('panel-forgot');
+  if(p1) p1.style.display = 'none';
+  if(p1) p1.classList.remove('active');
+  if(p2) p2.style.display = 'none';
+  if(p2) p2.classList.remove('active');
+  if(fp) {
+     fp.style.display = 'block';
+     fp.classList.add('active');
+     const step1 = document.getElementById('forgot-step-1');
+     const step2 = document.getElementById('forgot-step-2');
+     if(step1) step1.style.display = 'block';
+     if(step2) step2.style.display = 'none';
+  }
+  const tabs = document.querySelector('.tabs');
+  if(tabs) tabs.style.display = 'none';
+};
+
+window.sendForgotPassword = function() {
+  const mobile = window.cleanMobile(document.getElementById('forgotMobile').value.trim());
+  const email = document.getElementById('forgotEmail').value.trim();
+  if(!mobile || mobile.length !== 10) return window.showToast('Please enter a valid 10-digit mobile number.');
+  if(!email) return window.showToast('Please enter your registered email address.');
+
+  fetch('/api/auth/forgot-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mobile: mobile, email: email })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success) {
+       showToast(data.message || 'Temporary password sent to registered email!');
+       document.getElementById('forgot-step-1').style.display = 'none';
+       document.getElementById('forgot-step-2').style.display = 'block';
+    } else {
+       showToast(data.error || 'Failed to send reset email.');
+    }
+  })
+  .catch(e => showToast('Error sending reset request.'));
+};
+
+window.resetPassword = function() {
+  const mobile = document.getElementById('forgotMobile').value.trim();
+  const email = document.getElementById('forgotEmail').value.trim();
+  const tempPwd = document.getElementById('forgotTempPwd').value.trim();
+  const newPwd = document.getElementById('forgotNewPwd').value;
+  const confirmPwd = document.getElementById('forgotConfirmPwd').value;
+
+  if(!tempPwd || !newPwd || !confirmPwd) return showToast('Please fill all fields.');
+  if(newPwd !== confirmPwd) return showToast('Passwords do not match!');
+  if(newPwd.length < 6) return showToast('New password must be at least 6 characters.');
+
+  fetch('/api/auth/reset-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mobile: mobile, email: email, temp_password: tempPwd, new_password: newPwd })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success) {
+      showToast('Password reset successfully! You can now login.');
+      window.closeForgotPassword();
+    } else {
+      showToast(data.error || 'Failed to reset password.');
+    }
+  })
+  .catch(e => showToast('Error resetting password.'));
+};
+
+window.closeForgotPassword = function() {
+    const p1 = document.getElementById('panel-login');
+    const p2 = document.getElementById('panel-register');
+    const fp = document.getElementById('panel-forgot');
+    if(fp) { fp.style.display = 'none'; fp.classList.remove('active'); }
+    if(p2) { p2.style.display = 'none'; p2.classList.remove('active'); }
+    if(p1) { p1.style.display = 'block'; p1.classList.add('active'); }
+
+    const tabs = document.querySelector('.tabs');
+    if(tabs) tabs.style.display = 'flex';
+    if(typeof window.switchTab === 'function') window.switchTab('login');
+  };
+
+    // Handle Query Parameters on load
+    window.onload = function () {
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get('tab');
+      const type = params.get('type');
+
+      if (tab === 'register') {
+        switchTab('register');
+      }
+
+      if (type === 'dealer') {
+        const currentPanel = document.querySelector('.form-panel.active');
+        if (currentPanel) {
+          const dealerPill = currentPanel.querySelector('.role-pill:nth-child(2)');
+          if (dealerPill) selectRole(dealerPill, 'dealer');
+        }
+      }
+
+      
+    };
+</script>
+<script src="account-sidebar-shared.js"></script>
+
+<script src="wishlist-shared.js"></script>
+
+<script>
+window.showForgotPassword = function() {
+  const p1 = document.getElementById('panel-login');
+  const p2 = document.getElementById('panel-register');
+  const fp = document.getElementById('panel-forgot');
+  if(p1) p1.style.display = 'none';
+  if(p1) p1.classList.remove('active');
+  if(p2) p2.style.display = 'none';
+  if(p2) p2.classList.remove('active');
+  if(fp) {
+     fp.style.display = 'block';
+     fp.classList.add('active');
+     const step1 = document.getElementById('forgot-step-1');
+     const step2 = document.getElementById('forgot-step-2');
+     if(step1) step1.style.display = 'block';
+     if(step2) step2.style.display = 'none';
+  }
+  const tabs = document.querySelector('.tabs');
+  if(tabs) tabs.style.display = 'none';
+};
+
+window.sendForgotPassword = function() {
+  const mobile = document.getElementById('forgotMobile').value.trim();
+  const email = document.getElementById('forgotEmail').value.trim();
+  if(!mobile || mobile.length < 10) return showToast('Please enter a valid 10-digit mobile number.');
+  if(!email) return showToast('Please enter your registered email address.');
+  
+  fetch('/api/auth/forgot-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mobile: mobile, email: email })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success) {
+       showToast(data.message || 'Temporary password sent to registered email!');
+       document.getElementById('forgot-step-1').style.display = 'none';
+       document.getElementById('forgot-step-2').style.display = 'block';
+    } else {
+       showToast(data.error || 'Failed to send reset email.');
+    }
+  })
+  .catch(e => showToast('Error sending reset request.'));
+};
+
+window.resetPassword = function() {
+  const mobile = document.getElementById('forgotMobile').value.trim();
+  const email = document.getElementById('forgotEmail').value.trim();
+  const tempPwd = document.getElementById('forgotTempPwd').value.trim();
+  const newPwd = document.getElementById('forgotNewPwd').value;
+  const confirmPwd = document.getElementById('forgotConfirmPwd').value;
+  
+  if(!tempPwd || !newPwd || !confirmPwd) return showToast('Please fill all fields.');
+  if(newPwd !== confirmPwd) return showToast('Passwords do not match!');
+  if(newPwd.length < 6) return showToast('New password must be at least 6 characters.');
+  
+  fetch('/api/auth/reset-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mobile: mobile, email: email, temp_password: tempPwd, new_password: newPwd })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success) {
+      showToast('Password reset successfully! You can now login.');
+      window.closeForgotPassword();
+    } else {
+      showToast(data.error || 'Failed to reset password.');
+    }
+  })
+  .catch(e => showToast('Error resetting password.'));
+};
+
+window.closeForgotPassword = function() {
+    const p1 = document.getElementById('panel-login');
+    const p2 = document.getElementById('panel-register');
+    const fp = document.getElementById('panel-forgot');
+    if(fp) { fp.style.display = 'none'; fp.classList.remove('active'); }
+    if(p2) { p2.style.display = 'none'; p2.classList.remove('active'); }
+    if(p1) { p1.style.display = 'block'; p1.classList.add('active'); }
+    
+    const tabs = document.querySelector('.tabs');
+    if(tabs) tabs.style.display = 'flex';
+    if(typeof window.switchTab === 'function') window.switchTab('login');
+  };
+</script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+

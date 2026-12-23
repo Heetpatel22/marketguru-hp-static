@@ -1,0 +1,4551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="logo.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" href="footer_logo.png" media="(prefers-color-scheme: dark)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+  <title>My Account Dashboard - Market Guru HP</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --primary: #F97316;
+      --primary-hover: #EA580C;
+      --text: #1E293B;
+      --bg: #F8F9FA;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+      --muted: #64748B;
+      --blue: #3B82F6;
+      --green: #10B981;
+      --orange: #F59E0B;
+    }
+
+    .collapsed {
+      display: none !important;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NEW TOPBAR */
+    .topbar-new {
+      background: var(--white);
+      height: 72px;
+      border-bottom: 1px solid #FFF0ED;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-inner-new {
+      max-width: 1280px;
+      width: 100%;
+      padding: 0 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .left-nav {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      color: var(--text);
+      gap: 16px;
+    }
+
+    .right-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .notif-icon {
+      position: relative;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #EF4444;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .user-profile .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .user-role {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dashboard-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 40px 32px;
+      flex: 1;
+    }
+
+    .welcome-header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .welcome-header p {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .dash-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    /* TOP GRID */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .top-grid .dash-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .usage-tag {
+      display: inline-block;
+      background: #DCFCE7;
+      color: #15803D;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #E5E7EB;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 100%;
+      border-radius: 4px;
+    }
+
+    .top-grid .dash-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .split-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .price-sub {
+      font-size: 13px;
+      color: var(--muted);
+      background: #FEF3C7;
+      color: #B45309;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .btn-upgrade {
+      margin-top: 16px;
+      background: #FACC15;
+      color: #854D0E;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-upgrade:hover {
+      opacity: 0.9;
+    }
+
+    .shield-icon {
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      background: #EFF6FF;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .shield-icon::after {
+      content: '';
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: #DBEAFE;
+      border-radius: 50%;
+      z-index: -1;
+      opacity: 0.5;
+    }
+
+    /* TABLE SECTION */
+    .table-section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .ts-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ts-title-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ts-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F1F5F9;
+      color: #1E3A8A;
+    }
+
+    .ts-icon.green {
+      background: #FFF7ED;
+      color: #F97316;
+    }
+
+    .ts-icon.red {
+      background: #F1F5F9;
+      color: #1E3A8A;
+    }
+
+    .ts-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .ts-sub {
+      font-size: 12px;
+      color: #6B7280;
+    }
+
+    .ts-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ts-search {
+      padding: 8px 16px;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      width: 220px;
+    }
+
+    .ts-filter-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #374151;
+    }
+
+    .ts-filter-btn:hover {
+      background: #F9FAFB;
+    }
+
+    .table-wrapper {
+      border-top: 1px solid var(--border);
+    }
+
+    .dash-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .dash-table th {
+      font-size: 12px;
+      font-weight: 700;
+      color: #6B7280;
+      padding: 16px 24px;
+      border-bottom: 1px solid #E5E7EB;
+      background: #fff;
+      white-space: nowrap;
+    }
+
+    .dash-table td {
+      padding: 16px 24px;
+      border-bottom: 1px solid #E5E7EB;
+      font-size: 13px;
+      vertical-align: middle;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .car-detail-cell {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .car-detail-img {
+      width: 80px;
+      height: 56px;
+      background: #F3F4F6;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .car-detail-text h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .car-detail-text p {
+      font-size: 12px;
+      color: #6B7280;
+      font-weight: 500;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-live {
+      background: #DCFCE7;
+      color: #166534;
+    }
+
+    .status-live::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #166534;
+    }
+
+    .status-deleted {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .status-expired {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #374151;
+    }
+
+    .action-btn:hover {
+      background: #F9FAFB;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .table-footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 24px;
+      align-items: center;
+      font-size: 13px;
+      color: #6B7280;
+      background: #fff;
+    }
+
+    .tf-pagination {
+      display: flex;
+      gap: 4px;
+    }
+
+    .tf-pagination button {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #E5E7EB;
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .tf-pagination button.active {
+      background: #3B82F6;
+      color: #fff;
+      border-color: #3B82F6;
+    }
+
+    .btn-more {
+      padding: 6px 10px;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #374151;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* MY LISTED CAR (Legacy styles will be replaced but kept for safety if needed) */
+    .section-my-cars {
+      margin-bottom: 32px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-edit {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-edit:hover {
+      background: #f8f9fa;
+    }
+
+    .new-car-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .ncc-left {
+      position: relative;
+      width: 220px;
+      height: 140px;
+      background: #F8FAFC;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ncc-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #DCFCE7;
+      color: #15803D;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      z-index: 2;
+    }
+
+    .ncc-left img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .ncc-middle {
+      flex: 1;
+    }
+
+    .ncc-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .ncc-specs {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .ncc-loc {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .ncc-reg {
+      background: #F8FAFC;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    .ncc-price-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ncc-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .ncc-view {
+      font-size: 14px;
+      color: #1e3a8a;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ncc-right {
+      display: flex;
+      gap: 40px;
+      border-left: 1px solid var(--border);
+      padding-left: 40px;
+      height: 80px;
+      align-items: center;
+    }
+
+    .ncc-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .ncc-stat:hover {
+      opacity: 0.7;
+    }
+
+    .ns-icon {
+      color: var(--muted);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ns-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .ns-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* BOTTOM GRID */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .bottom-grid h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .action-item {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .action-item:hover {
+      border-color: #CBD5E1;
+      background: #F8FAFC;
+    }
+
+    .ai-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-right: 16px;
+    }
+
+    .ai-icon.blue-icon {
+      background: #EFF6FF;
+      color: #3B82F6;
+    }
+
+    .ai-icon.yellow-icon {
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    .ai-icon.gray-icon {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    .ai-text {
+      flex: 1;
+    }
+
+    .ai-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .ai-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ai-badge {
+      background: #3B82F6;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-right: 12px;
+    }
+
+    .ai-arrow {
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 300;
+    }
+
+    .card-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card-header-flex h3 {
+      margin-bottom: 0;
+    }
+
+    .date-select {
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .perf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .perf-item {
+      display: flex;
+      align-items: center;
+    }
+
+    .pi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-right: 16px;
+    }
+
+    .pi-icon.green-bg {
+      background: #DCFCE7;
+    }
+
+    .pi-icon.orange-bg {
+      background: #FFEDD5;
+    }
+
+    .pi-icon.purple-bg {
+      background: #F3E8FF;
+    }
+
+    .pi-text {
+      flex: 1;
+    }
+
+    .pi-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .pi-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pi-trend {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pi-trend.green-text {
+      color: #10B981;
+    }
+
+    .tips-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .tip-item {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .ti-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-right: 16px;
+      flex-shrink: 0;
+    }
+
+    .ti-icon.blue-bg {
+      background: #EFF6FF;
+    }
+
+    .ti-icon.green-bg {
+      background: #DCFCE7;
+    }
+
+    .ti-icon.orange-bg {
+      background: #FFEDD5;
+    }
+
+    .ti-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .ti-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .view-all-link {
+      display: block;
+      text-align: center;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* FOOTER */
+    .dash-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 32px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--bg);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* MODALS */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 32px;
+      max-width: 480px;
+      width: 90%;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.15);
+      color: var(--text);
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .modal-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .modal-field {
+      margin-bottom: 20px;
+    }
+
+    .modal-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .modal-field input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .btn-modal-primary {
+      flex: 1;
+      padding: 12px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-modal-secondary {
+      flex: 1;
+      padding: 12px;
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-modal-danger {
+      flex: 1;
+      padding: 12px;
+      background: #FEF2F2;
+      color: #EF4444;
+      border: 1px solid #FCA5A5;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      background: #1f2937;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      transform: translateY(100px);
+      transition: transform 0.3s ease;
+      border-left: 4px solid var(--primary);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+    }
+
+    /* ── CUSTOMER-DASHBOARD MOBILE ── */
+    @media (max-width: 1024px) {
+      .dashboard-main {
+        padding: 24px 16px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Topbar */
+      .topbar-new {
+        height: auto;
+        min-height: 60px;
+        padding: 8px 0;
+      }
+      .topbar-inner-new {
+        padding: 0 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .left-nav {
+        gap: 10px;
+      }
+      .right-nav {
+        gap: 12px;
+      }
+      .user-info {
+        display: none;
+      }
+
+      /* Main */
+      .dashboard-main {
+        padding: 20px 16px;
+      }
+      .welcome-header h1 {
+        font-size: 22px;
+      }
+      .welcome-header p {
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+
+      /* Top grid */
+      .top-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .split-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .shield-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+      }
+      .shield-icon::after {
+        width: 80px;
+        height: 80px;
+      }
+
+      /* Table sections */
+      .table-section {
+        border-radius: 10px;
+        margin-bottom: 16px;
+      }
+      .ts-header-bar {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .ts-title-group {
+        gap: 10px;
+      }
+      .ts-icon {
+        width: 32px;
+        height: 32px;
+      }
+      .ts-title {
+        font-size: 14px;
+      }
+      .ts-actions {
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .ts-search {
+        width: 100%;
+      }
+      .ts-filter-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Tables */
+      .table-wrapper {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .dash-table {
+        min-width: 600px;
+      }
+      .dash-table th,
+      .dash-table td {
+        padding: 12px 14px;
+        font-size: 12px;
+      }
+
+      /* Car cards */
+      .new-car-card {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+      }
+      .ncc-left {
+        width: 100%;
+        height: 180px;
+      }
+
+      /* Section header */
+      .section-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+      .section-header h2 {
+        font-size: 16px;
+      }
+      .section-actions {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      /* Table footer */
+      .table-footer {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 16px;
+        text-align: center;
+      }
+
+      /* Action groups */
+      .action-group {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .action-btn {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+
+      /* Price */
+      .price {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topbar-inner-new {
+        padding: 0 12px;
+      }
+      .dashboard-main {
+        padding: 16px 12px;
+      }
+      .welcome-header h1 {
+        font-size: 20px;
+      }
+      .top-grid .dash-card {
+        padding: 16px;
+      }
+      .dash-table {
+        min-width: 500px;
+      }
+    }
+
+    /* ── DUAL LAYOUT WRAPPERS ── */
+    .desktop-only-layout {
+      display: block;
+    }
+    .mobile-only-layout {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .desktop-only-layout {
+        display: none !important;
+      }
+      .mobile-only-layout {
+        display: block !important;
+      }
+    }
+
+    /* ── MOBILE-FIRST DASHBOARD OVERRIDES AND STYLES ── */
+    .mobile-only-layout {
+      background-color: #FAF9F6;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      padding-bottom: 40px;
+    }
+    .mobile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background-color: #FAF9F6;
+    }
+    .mobile-back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+    .mobile-title-container {
+      text-align: center;
+    }
+    .mobile-title-container h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1E3A8A;
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+    .mobile-title-container p {
+      font-size: 9px;
+      font-weight: 700;
+      color: #64748B;
+      letter-spacing: 1px;
+      margin: 2px 0 0 0;
+      text-transform: uppercase;
+    }
+    .mobile-avatar-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #F97316;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+    .mobile-welcome-card {
+      background: linear-gradient(135deg, #0B1936 0%, #162E5C 60%, #2A114D 100%);
+      border-radius: 24px;
+      padding: 24px;
+      margin: 0 20px 20px 20px;
+      color: #FFFFFF;
+      box-shadow: 0 10px 25px rgba(11,25,54,0.18);
+    }
+    .mobile-status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34D399;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    .mobile-status-tag::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+    }
+    .mobile-welcome-card h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 16px 0 8px 0;
+      letter-spacing: -0.5px;
+    }
+    .mobile-welcome-card p {
+      font-size: 12px;
+      color: #93C5FD;
+      line-height: 1.5;
+      margin: 0 0 20px 0;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+    .mobile-welcome-stats {
+      display: flex;
+      gap: 12px;
+    }
+    .mobile-welcome-stat-box {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .mobile-welcome-stat-box span.num {
+      font-size: 20px;
+      font-weight: 800;
+      display: block;
+      color: #FFFFFF;
+    }
+    .mobile-welcome-stat-box span.label {
+      font-size: 9px;
+      color: #94A3B8;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-top: 4px;
+    }
+    .mobile-quick-actions {
+      display: flex;
+      gap: 10px;
+      margin: 0 20px 24px 20px;
+    }
+    .mobile-action-card {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+    }
+    .mobile-action-card:active {
+      transform: scale(0.95);
+      background: #F8FAFC;
+    }
+    .mobile-action-card .icon-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .mobile-action-card span.text {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1E293B;
+      margin-top: 8px;
+    }
+    .mobile-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 20px 12px 20px;
+    }
+    .mobile-section-header h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1E3A8A;
+      font-family: 'Barlow Condensed', sans-serif;
+      margin: 0;
+    }
+    .mobile-section-header .action-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: #F97316;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .mobile-limit-card {
+      background: #FFFFFF;
+      border: 1.5px solid #FDBA74;
+      border-radius: 20px;
+      padding: 16px;
+      margin: 0 20px 24px 20px;
+      box-shadow: 0 4px 6px rgba(249,115,22,0.02);
+    }
+    .mobile-limit-card .limit-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mobile-limit-card .limit-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1E293B;
+    }
+    .mobile-limit-card .limit-badge {
+      background: #FEF3C7;
+      color: #D97706;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .mobile-limit-card .progress-bg {
+      background: #E2E8F0;
+      height: 8px;
+      border-radius: 4px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    .mobile-limit-card .progress-fill {
+      height: 100%;
+      background: #F97316;
+      width: 0%;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+    .mobile-limit-card .limit-desc {
+      font-size: 11px;
+      color: #7C2D12;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    .mobile-perf-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 8px 16px;
+      margin: 0 20px 24px 20px;
+    }
+    .mobile-perf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .mobile-perf-row:last-child {
+      border-bottom: none;
+    }
+    .mobile-perf-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .mobile-perf-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .mobile-perf-info span.val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1E293B;
+      display: block;
+    }
+    .mobile-perf-info span.lbl {
+      font-size: 9px;
+      color: #64748B;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+    .mobile-perf-trend {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 20px;
+    }
+    .mobile-perf-trend.green-badge {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+    .mobile-perf-trend.gray-badge {
+      color: #64748B;
+      font-weight: 600;
+    }
+    .mobile-tabs {
+      background: #F1F5F9;
+      border-radius: 12px;
+      padding: 4px;
+      display: flex;
+      margin: 0 20px 12px 20px;
+      gap: 4px;
+    }
+    .mobile-tab-btn {
+      flex: 1;
+      border-radius: 8px;
+      padding: 8px 0;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      background: transparent;
+      color: #64748B;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+    .mobile-tab-btn.active {
+      background: #FFFFFF;
+      color: #1E293B;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .mobile-search-wrapper {
+      margin: 0 20px 16px 20px;
+      position: relative;
+    }
+    .mobile-search-wrapper input {
+      width: 100%;
+      padding: 12px 14px 12px 38px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1E293B;
+      outline: none;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+    }
+    .mobile-search-wrapper input:focus {
+      border-color: #3B82F6;
+    }
+    .mobile-search-wrapper .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94A3B8;
+      pointer-events: none;
+    }
+    .mobile-listings-container {
+      margin: 0 20px 24px 20px;
+    }
+    .mobile-listing-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+    }
+    .ml-upper {
+      display: flex;
+      gap: 12px;
+    }
+    .ml-img-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #F1F5F9;
+    }
+    .ml-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ml-img-box .placeholder-initials {
+      font-size: 20px;
+      font-weight: 800;
+      color: #3B82F6;
+      background: #EFF6FF;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ml-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ml-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0F172A;
+      margin: 0 0 4px 0;
+      line-height: 1.3;
+    }
+    .ml-info p.specs {
+      font-size: 11px;
+      color: #64748B;
+      margin: 0 0 6px 0;
+      font-weight: 500;
+    }
+    .ml-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    .ml-price-row span.price {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .ml-price-row .status-pill {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .ml-price-row .status-pill.live {
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .ml-price-row .status-pill.sold {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+    .ml-price-row .status-pill.deleted {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+    .ml-actions {
+      border-top: 1px solid #F1F5F9;
+      margin-top: 12px;
+      padding-top: 12px;
+      display: flex;
+      gap: 8px;
+    }
+    .ml-btn {
+      flex: 1;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 8px 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+    .ml-btn:active {
+      background: #F8FAFC;
+    }
+    .mobile-advice-card {
+      background: #EFF6FF;
+      border: 1px solid #DBEAFE;
+      border-radius: 20px;
+      padding: 16px;
+      margin: 0 20px 40px 20px;
+    }
+    .mobile-advice-card h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1E3A8A;
+      margin: 0 0 6px 0;
+    }
+    .mobile-advice-card p {
+      font-size: 12px;
+      color: #1E3A8A;
+      line-height: 1.5;
+      margin: 0;
+      opacity: 0.8;
+    }
+    .edit-modal-box {
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    @media (max-width: 768px) {
+      .edit-modal-box {
+        padding: 24px 16px !important;
+        max-height: 95vh;
+      }
+      .edit-modal-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        margin-bottom: 20px !important;
+      }
+      .edit-modal-col {
+        border-right: none !important;
+        padding-right: 0 !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="mobile-responsive.css">
+</head>
+
+<body>
+  <div class="desktop-only-layout">
+
+  <header class="topbar-new">
+    <div class="topbar-inner-new">
+      <div class="left-nav" style="position: relative; display: flex; align-items: center; cursor: pointer;">
+        <img src="arrow.png" alt="Back" style="position: absolute; right: 100%; top: 50%; transform: translateY(-50%); height: 36px; width: 36px; object-fit: contain; margin-right: 12px; opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.8" onclick="window.history.back(); event.stopPropagation();" title="Go Back">
+        <div style="display: flex; align-items: center; gap: 8px;" onclick="window.location.href='index.html'">
+          <img src="logo.png" alt="Market Guru HP Logo" style="height: auto; width: 80px; object-fit: contain;">
+          <span style="font-size: 20px; font-weight: 700; color: #1e3a8a; letter-spacing: 0.5px;">Dashboard</span>
+        </div>
+      </div>
+      <div class="right-nav">
+        <button onclick="openWishlistModal()" style="background: transparent; border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-right: 8px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F43F5E" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          Wishlist
+        </button>
+        <div class="user-profile" onclick="openProfileModal()" style="display: flex; align-items: center; gap: 10px;">
+          <div id="headerAvatarInitial"
+            style="width: 36px; height: 36px; border-radius: 50%; background: #1E3A8A; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;">
+            D</div>
+          <div class="user-info">
+            <div class="user-name" id="headerUserName">Dharmesh</div>
+            <div class="user-role" id="headerUserRole">Seller</div>
+          </div>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            style="color:var(--muted); margin-left:4px;">
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </div>
+        <button class="btn-logout" onclick="logoutUser()"
+          style="background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-left: 16px;">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="welcome-header">
+      <h1 style="color: #0F172A;">Welcome, <span id="welcomeName">Hiren</span>! 👋</h1>
+      <p>Here's what's happening with your account today.</p>
+    </div>
+
+    <div class="top-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 100%;">
+      <div style="display: flex; flex-direction: column; gap: 16px; height: 100%;">
+        <div class="dash-card" style="display: flex; flex-direction: column; justify-content: space-between; border: 1.5px solid var(--primary); border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(249,115,22,0.1); padding: 24px 24px 16px 24px; flex: 1;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div style="flex: 1;">
+                <h3 style="margin-bottom: 16px;">Your Free Listing Usage</h3>
+                <span class="usage-tag" id="usageTagText" style="margin-bottom: 16px; display: inline-block;">1 / 1 Free Listing Used</span>
+                <div class="progress-bar-bg" style="margin-bottom: 0;">
+                  <div class="progress-bar-fill" id="usageProgressBar"></div>
+                </div>
+              </div>
+              <div style="width: 60px; height: 60px; border-radius: 50%; background: #F3F4F6; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-left: 16px; flex-shrink: 0; box-shadow: inset 0 0 20px rgba(255,255,255,0.5);">
+                👑
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+            <a style="font-size: 13px; color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: underline;" onclick="const dName = localStorage.getItem('mg_current_user') || 'a Dealer'; window.open(`https://wa.me/916351281483?text=${encodeURIComponent('Hello, This is ' + dName + ' , I want to list more cars on MarketguruHP platform')}`, '_blank')">want to list more cars?</a>
+          </div>
+        </div>
+
+        <div class="dash-card" style="border: 1px solid var(--border); border-radius: 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%); margin-bottom: 0;" onclick="document.getElementById('benefitsModal').classList.add('show')">
+          <div>
+            <h3 style="font-size: 16px; font-weight: 800; color: #1E293B;">Enjoy more benefits</h3>
+            <p style="font-size: 13px; color: var(--muted); margin-top: 4px; font-weight: 500;">Explore premium features</p>
+          </div>
+          <div style="color: var(--primary); font-size: 22px; font-weight: bold;">→</div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <h3>Quick Actions</h3>
+        <div class="action-list">
+          <div class="action-item" onclick="window.location='sell.html'">
+            <div class="ai-icon" style="background: #FFF7ED;">
+              <svg width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </div>
+            <div class="ai-text">
+              <div class="ai-title">Add New Car</div>
+              <div class="ai-sub">List another car (Upgrade required)</div>
+            </div>
+            <div class="ai-arrow">›</div>
+          </div>
+          <div class="action-item" onclick="openTipsModal()">
+            <div class="ai-icon" style="background: #EFF6FF;">
+              <svg width="20" height="20" fill="none" stroke="#3B82F6" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M9 21h6"></path><path d="M10 21v-2c0-2-3-3.5-3-6a5 5 0 0 1 10 0c0 2.5-3 4-3 6v2"></path>
+              </svg>
+            </div>
+            <div class="ai-text">
+              <div class="ai-title">Tips & Advice</div>
+              <div class="ai-sub">Learn how to get more enquiries</div>
+            </div>
+            <div class="ai-arrow">›</div>
+          </div>
+          <div class="action-item" onclick="openTotalEnquiriesModal()">
+            <div class="ai-icon" style="background: #FFF7ED;">
+              <svg width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div class="ai-text">
+              <div class="ai-title">View Enquiries</div>
+              <div class="ai-sub">Check all enquiries received</div>
+            </div>
+            <div class="ai-badge" style="background: #1E3A8A;" id="qa-enq-badge">0</div>
+            <div class="ai-arrow">›</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="card-header-flex">
+          <h3>Listing Performance</h3>
+          <select class="date-select" id="perf-date-select" onchange="updatePerformanceTrends()">
+            <option value="7days">Last 7 Days</option>
+            <option value="thisMonth">This Month</option>
+            <option value="prevMonth">Previous Month</option>
+          </select>
+        </div>
+        <div class="perf-list">
+          <div class="perf-item">
+            <div class="pi-icon" style="background: #FFF7ED;">
+              <svg width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <div class="pi-text">
+              <div class="pi-val" id="totalViews">0</div>
+              <div class="pi-label">Total Views</div>
+            </div>
+            <div class="pi-trend green-text" id="viewsTrend">^ 18.6%</div>
+          </div>
+          <div class="perf-item">
+            <div class="pi-icon" style="background: #EFF6FF;">
+              <svg width="20" height="20" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div class="pi-text">
+              <div class="pi-val" id="totalEnquiriesStat">18</div>
+              <div class="pi-label">Total Enquiries</div>
+            </div>
+            <div class="pi-trend green-text" id="enquiriesTrend">^ 12.4%</div>
+          </div>
+          <div class="perf-item">
+            <div class="pi-icon" style="background: #FFF7ED;">
+              <svg width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M4 10h16M4 14h16M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path>
+              </svg>
+            </div>
+            <div class="pi-text">
+              <div class="pi-val" id="totalLiveListings">0</div>
+              <div class="pi-label">Live Listings</div>
+            </div>
+            <div class="pi-trend green-text" style="color:var(--muted)">Active</div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+    <!-- MY LISTED CARS -->
+    <div class="table-section">
+      <div class="ts-header-bar" style="border-left: 6px solid #1E3A8A;"
+        onclick="document.getElementById('myListedTableWrapper').classList.toggle('collapsed'); document.getElementById('myListedIcon').style.transform = document.getElementById('myListedTableWrapper').classList.contains('collapsed') ? 'rotate(0deg)' : 'rotate(90deg)';">
+        <div class="ts-title-group">
+          <div class="ts-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M18 10l-1-4H7l-1 4H4v8h2v2h2v-2h8v2h2v-2h2v-8h-2zM7 10h10M8 15h.01M16 15h.01"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="ts-title">My Listed Cars</h2>
+            <p class="ts-sub">Cars that are currently live on the platform.</p>
+          </div>
+        </div>
+        <div class="ts-actions" onclick="event.stopPropagation()">
+          <input type="text" id="inp-active-search" placeholder="Search by car name or Reg. No..." class="ts-search" oninput="renderUserListings()">
+          <button class="ts-filter-btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            Filters
+          </button>
+          <button class="ts-filter-btn" style="background: #1e3a8a; color: #fff; border: none; padding: 8px 16px;"
+            onclick="window.location.href='sell.html'">+ New Listing</button>
+          <svg id="myListedIcon" class="ts-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" style="transform: rotate(0deg);">
+            <path d="M9 5l7 7-7 7"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="table-wrapper collapsed" id="myListedTableWrapper">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Car Details</th>
+              <th>Price</th>
+              <th>Views</th>
+              <th>Enquiries</th>
+              <th>Listed On</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="activeListingsContainer">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+        <div class="table-footer" id="myListedFooter" style="display: none;">
+          <div class="tf-info" id="myListedCount">Showing 0 to 0 of 0 cars</div>
+          <div class="tf-pagination">
+            <button>&lt;</button>
+            <button class="active">1</button>
+            <button>&gt;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOLD CARS -->
+    <div class="table-section">
+      <div class="ts-header-bar" style="border-left: 6px solid var(--primary);"
+        onclick="document.getElementById('soldCarsTableWrapper').classList.toggle('collapsed'); document.getElementById('soldIcon').style.transform = document.getElementById('soldCarsTableWrapper').classList.contains('collapsed') ? 'rotate(0deg)' : 'rotate(90deg)';">
+        <div class="ts-title-group">
+          <div class="ts-icon green">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h2 class="ts-title">Sold Cars</h2>
+            <p class="ts-sub">Cars that have been sold successfully.</p>
+          </div>
+        </div>
+        <div class="ts-actions" onclick="event.stopPropagation()">
+          <input type="text" placeholder="Search by car name or ID..." class="ts-search">
+          <button class="ts-filter-btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            Filters
+          </button>
+          <svg id="soldIcon" class="ts-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" style="transform: rotate(0deg);">
+            <path d="M9 5l7 7-7 7"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="table-wrapper collapsed" id="soldCarsTableWrapper">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Car Details</th>
+              <th>Sold Price</th>
+              <th>Sold On</th>
+              <th>Duration</th>
+              <th>Views</th>
+              <th>Enquiries</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="soldCarsContainer">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+        <div class="table-footer" id="soldFooter" style="display: none;">
+          <div class="tf-info" id="soldCount">Showing 0 to 0 of 0 cars</div>
+          <div class="tf-pagination">
+            <button>&lt;</button>
+            <button class="active">1</button>
+            <button>&gt;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELETED LISTINGS -->
+    <div class="table-section">
+      <div class="ts-header-bar" style="border-left: 6px solid #1E3A8A;"
+        onclick="document.getElementById('deletedCarsTableWrapper').classList.toggle('collapsed'); document.getElementById('deletedIcon').style.transform = document.getElementById('deletedCarsTableWrapper').classList.contains('collapsed') ? 'rotate(0deg)' : 'rotate(90deg)';">
+        <div class="ts-title-group">
+          <div class="ts-icon red">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <line x1="10" y1="11" x2="10" y2="17"></line>
+              <line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+          </div>
+          <div>
+            <h2 class="ts-title">Deleted Listings</h2>
+            <p class="ts-sub">Cars that were removed from the platform.</p>
+          </div>
+        </div>
+        <div class="ts-actions" onclick="event.stopPropagation()">
+          <input type="text" placeholder="Search by car name or ID..." class="ts-search">
+          <button class="ts-filter-btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            Filters
+          </button>
+          <svg id="deletedIcon" class="ts-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" style="transform: rotate(0deg);">
+            <path d="M9 5l7 7-7 7"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="table-wrapper collapsed" id="deletedCarsTableWrapper">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Car Details</th>
+              <th>Price</th>
+              <th>Deleted On</th>
+              <th>Reason</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="deletedCarsContainer">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+        <div class="table-footer" id="deletedFooter" style="display: none;">
+          <div class="tf-info" id="deletedCount">Showing 0 to 0 of 0 cars</div>
+          <div class="tf-pagination">
+            <button>&lt;</button>
+            <button class="active">1</button>
+            <button>&gt;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </main>
+
+  </div> <!-- /desktop-only-layout -->
+
+  <!-- MOBILE ONLY LAYOUT -->
+  <div class="mobile-only-layout">
+    <header class="mobile-header">
+      <div class="mobile-back-btn" onclick="window.location.href='index.html'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </div>
+      <div class="mobile-title-container">
+        <h2>Market Guru HP</h2>
+        <p id="mobileHeaderType">Seller Dashboard</p>
+      </div>
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const type = localStorage.getItem('mg_current_user_type');
+          const titleP = document.getElementById('mobileHeaderType');
+          if (titleP) {
+            titleP.innerText = type === 'dealer' ? 'Dealer Dashboard' : 'Seller Dashboard';
+          }
+        });
+      </script>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <div class="mobile-avatar-btn" id="mobileAvatarInitial" onclick="openProfileModal()">H</div>
+        <button onclick="logoutUser()" style="background: #FFF; border: 1px solid #E2E8F0; color: #EF4444; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.03); padding: 0;" title="Logout">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-welcome-card">
+      <span class="mobile-status-tag">ACCOUNT ACTIVE</span>
+      <h1>Welcome back, <span id="mobileWelcomeName">Hiren</span></h1>
+      <p>Manage live listings, enquiries, performance trends, and profile actions from a mobile-first dashboard.</p>
+    </div>
+
+    <div class="mobile-quick-actions">
+      <div class="mobile-action-card" onclick="checkSellPermissions()">
+        <div class="icon-circle" style="background: #FFF7ED; color: #F97316;">+</div>
+        <span class="text">Add new car</span>
+      </div>
+      <div class="mobile-action-card" onclick="openTipsModal()">
+        <div class="icon-circle" style="background: #EFF6FF; color: #3B82F6;">💡</div>
+        <span class="text">Seller tips</span>
+      </div>
+      <div class="mobile-action-card" onclick="openTotalEnquiriesModal()">
+        <div class="icon-circle" style="background: #FFF7ED; color: #F97316;">💬</div>
+        <span class="text">View enquiries</span>
+      </div>
+    </div>
+
+    <div class="mobile-section-header">
+      <h3>Listing limit</h3>
+    </div>
+    <div class="mobile-limit-card">
+      <div class="limit-info">
+        <span class="limit-text" id="mobileUsageTagText">1 / 1 free listing used</span>
+        <span class="limit-badge" style="cursor: pointer;" onclick="const dealerName = localStorage.getItem('mg_current_user') || 'a Dealer'; window.open(`https://wa.me/916351281483?text=${encodeURIComponent('Hello, This is ' + dealerName + ' , I want to list more cars on MarketguruHP platform')}`, '_blank')">Want to list more?</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-fill" id="mobileUsageProgressBar" style="width: 100%;"></div>
+      </div>
+    </div>
+
+    <div class="mobile-section-header">
+      <h3>Performance</h3>
+      <span class="action-link" style="color:#64748B;">7 days</span>
+    </div>
+    <div class="mobile-perf-card">
+      <div class="mobile-perf-row">
+        <div class="mobile-perf-left">
+          <div class="mobile-perf-icon" style="background: #FFF7ED; color: #F97316;">👁</div>
+          <div class="mobile-perf-info">
+            <span class="val" id="mobileTotalViews">0</span>
+            <span class="lbl">TOTAL VIEWS</span>
+          </div>
+        </div>
+        <span class="mobile-perf-trend green-badge">+16.5%</span>
+      </div>
+      <div class="mobile-perf-row">
+        <div class="mobile-perf-left">
+          <div class="mobile-perf-icon" style="background: #EFF6FF; color: #3B82F6;">💬</div>
+          <div class="mobile-perf-info">
+            <span class="val" id="mobileTotalEnquiriesStat">0</span>
+            <span class="lbl">TOTAL ENQUIRIES</span>
+          </div>
+        </div>
+        <span class="mobile-perf-trend green-badge">+12.6%</span>
+      </div>
+      <div class="mobile-perf-row">
+        <div class="mobile-perf-left">
+          <div class="mobile-perf-icon" style="background: #DCFCE7; color: #166534;">🚗</div>
+          <div class="mobile-perf-info">
+            <span class="val" id="mobileTotalLiveListings">0</span>
+            <span class="lbl">LIVE LISTINGS</span>
+          </div>
+        </div>
+        <span class="mobile-perf-trend gray-badge" style="color:#10B981; font-weight:700;">Active</span>
+      </div>
+    </div>
+
+    <div class="mobile-section-header">
+      <h3>Listings</h3>
+      <span class="action-link">Filter</span>
+    </div>
+    
+    <div class="mobile-tabs">
+      <button class="mobile-tab-btn active" data-tab="live" onclick="setMobileTab('live')">Live</button>
+      <button class="mobile-tab-btn" data-tab="sold" onclick="setMobileTab('sold')">Sold</button>
+      <button class="mobile-tab-btn" data-tab="deleted" onclick="setMobileTab('deleted')">Deleted</button>
+    </div>
+
+    <div class="mobile-search-wrapper">
+      <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="mobile-search-input" placeholder="Search car name or registration" oninput="renderMobileListings()">
+    </div>
+
+    <div class="mobile-listings-container" id="mobileListingsContainer">
+      <!-- Cards rendered by JS -->
+    </div>
+
+    <div class="mobile-section-header">
+      <h3>Seller advice</h3>
+    </div>
+    <div class="mobile-advice-card">
+      <h4>Turn desktop tables into stacked cards</h4>
+      <p>On mobile, listing rows should show photo, status, price, care-specs, and the three most-used actions without horizontal scrolling.</p>
+    </div>
+  </div>
+
+  <!-- WISHLIST MODAL -->
+  <div class="modal-overlay" id="wishlistModal">
+    <div class="modal-box" style="max-width: 900px; width: 95%; max-height: 85vh; display: flex; flex-direction: column; padding: 24px; border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <div class="modal-title" style="margin: 0; display:flex; align-items:center; gap:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#F43F5E"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          My Wishlist
+        </div>
+        <button onclick="closeModal('wishlistModal')" style="background: transparent; border: none; font-size: 24px; color: var(--muted); cursor: pointer; padding: 0;">&times;</button>
+      </div>
+      <div class="modal-sub" style="margin-bottom: 24px; font-size: 13px;">Cars you've saved for later.</div>
+      <div id="wishlistContainer" style="overflow-y: auto; flex: 1; padding-right: 8px; display: flex; flex-direction: column;">
+        <!-- Wishlist items injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT PROFILE DETAILS MODAL -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-box">
+      <div class="modal-title">👤 Edit Profile Details</div>
+      <div class="modal-sub">Update your account display details in the system.</div>
+
+      <div class="modal-field" id="profileNameContainer">
+        <label id="profileNameLabel">Full Name</label>
+        <input type="text" id="editProfileName" placeholder="e.g. Raj Shah">
+      </div>
+
+      <div class="modal-field dealer-only-field" style="display:none;" id="profileAddressContainer">
+        <label>Address</label>
+        <input type="text" id="editProfileAddress" placeholder="e.g. 123 Main St">
+      </div>
+
+      <div style="display: flex; gap: 16px;">
+        <div class="modal-field dealer-only-field" style="display:none; flex: 1;" id="profileStateContainer">
+          <label>State</label>
+          <select id="editProfileState" style="width:100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; background: #fff;">
+            <option value="Gujarat">Gujarat</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="modal-field" style="flex: 1;">
+          <label>City</label>
+          <input type="text" id="editProfileCity" placeholder="e.g. Vadodara">
+        </div>
+      </div>
+
+      <div class="modal-field">
+        <label id="profileEmailLabel">Email Address</label>
+        <input type="email" id="editProfileEmail" placeholder="e.g. user@example.com">
+      </div>
+
+      <div class="modal-field">
+        <label>Mobile Number (Read-Only)</label>
+        <input type="text" id="editProfilePhone" disabled
+          style="background:var(--secondary); color:var(--muted); border-color:var(--border); cursor:not-allowed; padding: 12px 16px; border-radius: 8px; width: 100%; box-sizing: border-box;">
+      </div>
+
+      <div class="modal-actions" style="display: flex; gap: 12px; margin-top: 24px;">
+        <button onclick="closeModal('profileModal')" onmouseover="this.style.background='#F3F4F6'" onmouseout="this.style.background='#FFFFFF'" style="flex: 1; padding: 12px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #4B5563; font-weight: 600; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 14px;">Cancel</button>
+        <button onclick="saveProfile()" onmouseover="this.style.background='#1a2235'" onmouseout="this.style.background='#0D1321'" style="flex: 1; padding: 12px; border: none; background: #0D1321; color: #FFFFFF; font-weight: 600; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 14px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT PRICE MODAL -->
+  <div class="modal-overlay" id="editPriceModal">
+    <div class="modal-box edit-modal-box" style="max-width: 1000px; width: 95%; padding: 40px; border-radius: 12px;">
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px; text-align: left;">
+        <div style="width: 48px; height: 48px; border-radius: 50%; background: #FFF7ED; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">✏️</div>
+        <div>
+          <div class="modal-title" style="margin-bottom: 4px; font-size: 22px; font-weight: 800; color: var(--charcoal);">Edit Listing Details</div>
+          <div class="modal-sub" id="editModalCarName" style="margin: 0; color: #64748B; font-size: 14px;">Update your car listing price and details</div>
+        </div>
+      </div>
+      <input type="hidden" id="editCarId">
+      
+      <div class="edit-modal-grid" style="display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 32px; text-align: left; margin-bottom: 32px;">
+        <!-- Left Column -->
+        <div class="edit-modal-col" style="border-right: 1px solid var(--border); padding-right: 32px;">
+          <div class="modal-field" style="margin-bottom: 24px;">
+            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">New Asking Price (₹ Lakh) *</label>
+            <input type="number" step="0.05" id="editPrice" placeholder="e.g. 5.50" style="width:100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box;">
+          </div>
+          <div class="modal-field" style="margin-bottom: 24px;">
+            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Current KM Reading</label>
+            <input type="text" id="editKm" placeholder="e.g. 35,000" style="width:100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box;">
+          </div>
+          <div class="modal-field">
+            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Description / Notes</label>
+            <textarea id="editDesc" placeholder="Any updates for buyers..." style="width:100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; outline: none; font-family: inherit; resize: vertical; min-height: 120px; box-sizing: border-box;"></textarea>
+          </div>
+        </div>
+
+        <!-- Middle Column -->
+        <div class="edit-modal-col" style="border-right: 1px solid var(--border); padding-right: 32px;">
+          <div class="modal-field">
+            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px;">Key Features (optional)</label>
+            <div id="feature-tags-container" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; max-height: 250px; overflow-y: auto;"></div>
+            <div style="position: relative;">
+              <div id="feature-custom-select" onclick="toggleFeatureDropdown(event)" style="width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #f8fafc; cursor: pointer; color: #666; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box;">
+                <span>+ Select a feature...</span>
+                <span style="font-size: 10px;">▼</span>
+              </div>
+              <div id="feature-dropdown-list" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--border); border-radius: 8px; z-index: 100; max-height: 140px; overflow-y: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-top: 4px;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="edit-modal-col">
+          <div class="modal-field">
+            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px;">Manage Photos</label>
+            <div style="display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; max-height: 250px; overflow-y: auto; padding-right: 4px;" id="editPhotosContainer">
+              <!-- Add Photo Button -->
+              <div
+                style="width: 80px; height: 80px; border-radius: 8px; border: 1.5px dashed var(--border); display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--muted); cursor: pointer; background: #f8faFC; transition: 0.2s;"
+                onclick="document.getElementById('editPhotoUpload').click()" onmouseover="this.style.background='#f1f5f9'"
+                onmouseout="this.style.background='#f8faFC'">
+                +
+              </div>
+            </div>
+            <input type="file" id="editPhotoUpload" multiple accept="image/*" style="display: none;"
+              onchange="handleEditPhotoUpload(event)">
+            <div style="font-size: 12px; color: var(--muted); margin-top: 16px;">You can add up to 15 photos. Click × to delete.</div>
+          </div>
+        </div>
+      </div>
+      
+      <div style="display: flex; gap: 16px; border-top: 1px solid var(--border); padding-top: 24px;">
+        <button onclick="closeModal('editPriceModal')" style="flex: 1; padding: 14px; background: #fff; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; color: var(--charcoal); transition: 0.2s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='#fff'">Cancel</button>
+        <button onclick="saveEditPrice()" style="flex: 1; padding: 14px; background: #3B82F6; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; color: #fff; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.2s;" onmouseover="this.style.background='#2563EB'" onmouseout="this.style.background='#3B82F6'">💾 Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD CUSTOM FEATURE MODAL -->
+  <div class="modal-overlay" id="customFeatureModal">
+    <div class="modal-box" style="max-width: 400px; width: 90%; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+      <h3 style="font-size:20px; font-weight:800; color:var(--charcoal); margin-bottom:12px;">Add Custom Feature</h3>
+      <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Enter the name of the feature you want to highlight for your vehicle.</p>
+      <input type="text" id="custom-feature-input" style="padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; outline: none; margin-bottom: 24px; width: 100%; box-sizing: border-box;" placeholder="e.g. Ambient Lighting">
+      <div class="modal-actions">
+        <button onclick="document.getElementById('customFeatureModal').classList.remove('show')" class="btn-modal-secondary">Cancel</button>
+        <button onclick="submitCustomFeature()" class="btn-modal-primary" style="background:var(--primary); color:#fff; border:none;">Add Feature</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS MODAL -->
+  <div class="modal-overlay" id="tipsModal">
+    <div class="modal-box" style="max-width: 600px; width: 90%; padding: 32px; text-align: left; background: #fff; border-radius: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h3 style="font-size: 22px; font-weight: 800; color: var(--charcoal); margin: 0;">💡 Tips to Get More Enquiries</h3>
+        <button onclick="closeModal('tipsModal')" style="background: transparent; border: none; font-size: 24px; color: var(--muted); cursor: pointer;">&times;</button>
+      </div>
+      
+      <div class="tips-list" style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="tip-item" style="display: flex; align-items: flex-start; gap: 16px; padding: 16px; background: #F8FAFC; border-radius: 8px;">
+          <div class="ti-icon blue-bg" style="width: 40px; height: 40px; border-radius: 50%; background: #EFF6FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+          <div class="ti-text">
+            <div class="ti-title" style="font-weight: 700; color: var(--charcoal); margin-bottom: 4px;">Add More Photos</div>
+            <div class="ti-sub" style="font-size: 14px; color: var(--muted);">Listings with more photos get 3x more views. Ensure they are clear and well-lit.</div>
+          </div>
+        </div>
+        <div class="tip-item" style="display: flex; align-items: flex-start; gap: 16px; padding: 16px; background: #F8FAFC; border-radius: 8px;">
+          <div class="ti-icon green-bg" style="width: 40px; height: 40px; border-radius: 50%; background: #ECFDF5; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" fill="none" stroke="#10B981" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <div class="ti-text">
+            <div class="ti-title" style="font-weight: 700; color: var(--charcoal); margin-bottom: 4px;">Complete Details</div>
+            <div class="ti-sub" style="font-size: 14px; color: var(--muted);">Add complete car details including features, mileage, and service history for better trust.</div>
+          </div>
+        </div>
+        <div class="tip-item" style="display: flex; align-items: flex-start; gap: 16px; padding: 16px; background: #F8FAFC; border-radius: 8px;">
+          <div class="ti-icon orange-bg" style="width: 40px; height: 40px; border-radius: 50%; background: #FEE2E2; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" fill="none" stroke="#EF4444" stroke-width="2" viewBox="0 0 24 24">
+              <polygon points="11 19 2 12 11 5 11 19"></polygon>
+              <path d="M22 16.72L22 7.28C22 6.02 20.98 5 19.72 5L11 5L11 19L19.72 19C20.98 19 22 17.98 22 16.72Z"></path>
+            </svg>
+          </div>
+          <div class="ti-text">
+            <div class="ti-title" style="font-weight: 700; color: var(--charcoal); margin-bottom: 4px;">Keep Price Competitive</div>
+            <div class="ti-sub" style="font-size: 14px; color: var(--muted);">Check similar cars in the market and set a right, negotiable price.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENQUIRIES MODAL -->
+  <div class="modal-overlay" id="totalEnquiriesModal">
+    <div class="modal-box" style="max-width: 700px; width: 90%; padding: 32px; text-align: left; background: #fff; border-radius: 12px; display: flex; flex-direction: column; max-height: 80vh;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h3 style="font-size: 22px; font-weight: 800; color: var(--charcoal); margin: 0;">💬 Recent Enquiries</h3>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <button onclick="downloadTotalEnquiriesPDF()" style="background: var(--primary); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;">Download PDF</button>
+          <button onclick="closeModal('totalEnquiriesModal')" style="background: transparent; border: none; font-size: 24px; color: var(--muted); cursor: pointer;">&times;</button>
+        </div>
+      </div>
+      
+      <div style="overflow-y: auto; flex: 1; padding-right: 8px;">
+        <div id="enquiriesListContainer" style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- Enquiries populated via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM REMOVE MODAL -->
+  <div class="modal-overlay" id="confirmRemoveModal">
+    <div class="modal-box">
+      <div class="modal-title">🗑️ Remove Listing</div>
+      <div class="modal-sub" id="removeModalCarName">This will permanently remove this car from the active listings.
+      </div>
+      <input type="hidden" id="removeCarId">
+      <div
+        style="background: rgba(239,68,68,0.1); border: 1.5px solid rgba(239,68,68,0.2); border-radius: 8px; padding: 14px; margin-bottom: 20px; font-size: 13px; color: #f87171; line-height: 1.5;">
+        ⚠️ Choose an action below. <strong>Mark as Sold</strong> records this in revenue. <strong>Remove
+          Listing</strong> just deletes the listing without a sale record.
+      </div>
+      <div class="modal-actions" style="display: flex; gap: 12px; justify-content: space-between; flex-wrap: nowrap; margin-top: 10px;">
+        <button onclick="closeModal('confirmRemoveModal')" style="flex: 1; padding: 12px; background: #fff; color: #475569; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; transition: 0.2s;">Cancel</button>
+        <button onclick="doRemoveListing(false)" style="flex: 1.2; padding: 12px; background: #FEF2F2; color: #EF4444; border: 1px solid #FEE2E2; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Remove
+        </button>
+        <button onclick="doRemoveListing(true)" style="flex: 1.2; padding: 12px; background: #3B82F6; color: #fff; border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Mark Sold
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- VISITOR DETAILS MODAL -->
+  <div class="modal-overlay" id="visitorModal">
+    <div class="modal-box" style="max-width: 600px; width: 90%; position: relative; padding: 24px;">
+      <button onclick="closeModal('visitorModal')"
+        style="position: absolute; top: 16px; right: 20px; background: transparent; border: none; font-size: 24px; color: var(--muted); cursor: pointer;">&times;</button>
+      <div class="modal-title" id="visitorModalTitle"
+        style="font-size: 20px; font-weight: 700; color: var(--charcoal); margin-bottom: 4px;">Views: Vehicle</div>
+      <div class="modal-sub" id="visitorModalSub" style="margin-bottom: 24px; color: var(--muted); font-size: 13px;">
+        Total unique/repeat views: 0</div>
+      <div style="max-height: 300px; overflow-y: auto; border-radius: 8px; margin-bottom: 10px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border); background: #f8f9fa; text-align: left;">
+              <th
+                style="padding: 12px 10px; font-weight: 700; color: var(--charcoal); text-transform: none; font-size: 13px; letter-spacing: 0;">
+                Visitor Name</th>
+              <th
+                style="padding: 12px 10px; font-weight: 700; color: var(--charcoal); text-transform: none; font-size: 13px; letter-spacing: 0;">
+                Contact</th>
+              <th
+                style="padding: 12px 10px; font-weight: 700; color: var(--charcoal); text-transform: none; font-size: 13px; letter-spacing: 0;">
+                Date</th>
+            </tr>
+          </thead>
+          <tbody id="visitorTableBody">
+            <!-- populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENQUIRIES DETAILS MODAL -->
+  <div class="modal-overlay" id="enquiriesModal">
+    <div class="modal-box" style="max-width: 600px; width: 90%; position: relative; padding: 24px;">
+      <button onclick="closeModal('enquiriesModal')"
+        style="position: absolute; top: 16px; right: 20px; background: transparent; border: none; font-size: 24px; color: var(--muted); cursor: pointer;">&times;</button>
+
+      <div
+        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; padding-right: 30px;">
+        <div class="modal-title" id="enquiriesModalTitle"
+          style="font-size: 20px; font-weight: 700; color: var(--charcoal);">Enquiries: Vehicle</div>
+        <button onclick="downloadEnquiriesPDF()"
+          style="display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 6px; font-size: 12px; font-weight: 600; color: #0f2b6e; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download PDF
+        </button>
+      </div>
+      <div class="modal-sub" id="enquiriesModalSub" style="margin-bottom: 24px; color: var(--muted); font-size: 13px;">
+        Total enquiries received: 0</div>
+      <div style="max-height: 300px; overflow-y: auto; border-radius: 8px; margin-bottom: 10px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border); background: #f8f9fa; text-align: left;">
+              <th
+                style="padding: 12px 10px; font-weight: 700; color: var(--charcoal); text-transform: none; font-size: 13px; letter-spacing: 0;">
+                Buyer Name</th>
+              <th
+                style="padding: 12px 10px; font-weight: 700; color: var(--charcoal); text-transform: none; font-size: 13px; letter-spacing: 0;">
+                Query / Message</th>
+              <th
+                style="padding: 12px 10px; font-weight: 700; color: var(--charcoal); text-transform: none; font-size: 13px; letter-spacing: 0;">
+                Date</th>
+            </tr>
+          </thead>
+          <tbody id="enquiriesTableBody">
+            <!-- populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  <script src="cars-data.js?v=2.2"></script>
+  <script>
+    const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:5000' : '';
+    let globalCars = [];
+    let globalEnquiries = [];
+    let globalWishlist = [];
+    let currentUser = localStorage.getItem('mg_current_user') || '';
+    let currentUserMobile = localStorage.getItem('mg_current_user_mobile') || '';
+    let userType = localStorage.getItem('mg_current_user_type') || 'private';
+    let globalViews = [];
+
+    // Redirect to login if no session exists
+    if (!currentUser) {
+      currentUser = 'Guest User';
+    }
+
+    function fallbackToLocalData() {
+      if (window.mgDB && mgDB.getAllCars) {
+        globalCars = mgDB.getAllCars();
+      }
+      try {
+        globalWishlist = (window.mgDB && window.mgDB.getWishlist) ? window.mgDB.getWishlist() : [];
+      } catch (e) { globalWishlist = []; }
+
+      try { renderStats(); } catch (e) { console.error('Stats error', e); }
+      try { renderWishlist(); } catch (e) { console.error('Wishlist error', e); }
+      try { renderUserListings(); } catch (e) { console.error('Listings error', e); }
+    }
+
+    function initDashboard() {
+      currentUser = localStorage.getItem('mg_current_user') || 'Guest User';
+      currentUserMobile = localStorage.getItem('mg_current_user_mobile') || '';
+      try {
+        const userObj = JSON.parse(currentUser);
+        const parts = (userObj.name || 'Guest User').split(' ');
+        const fname = parts[0] || 'User';
+
+        const wEl = document.getElementById('welcomeName');
+        if (wEl) wEl.textContent = fname;
+
+        const hEl = document.getElementById('headerUserName');
+        if (hEl) hEl.textContent = userObj.name || 'User';
+
+        const avatarEl = document.getElementById('headerAvatarInitial');
+        if (avatarEl) avatarEl.textContent = fname.charAt(0).toUpperCase();
+
+        const mobAvatarEl = document.getElementById('mobileAvatarInitial');
+        if (mobAvatarEl) mobAvatarEl.textContent = fname.charAt(0).toUpperCase();
+      } catch (e) {
+        const wEl = document.getElementById('welcomeName');
+        if (wEl) wEl.textContent = currentUser;
+
+        const hEl = document.getElementById('headerUserName');
+        if (hEl) hEl.textContent = currentUser;
+
+        const avatarEl = document.getElementById('headerAvatarInitial');
+        if (avatarEl) avatarEl.textContent = (currentUser || 'U').charAt(0).toUpperCase();
+
+        const mobAvatarEl = document.getElementById('mobileAvatarInitial');
+        if (mobAvatarEl) mobAvatarEl.textContent = (currentUser || 'U').charAt(0).toUpperCase();
+      }
+
+      // Role Customizations
+      const roleEl = document.getElementById('headerUserRole');
+      if (roleEl) {
+        roleEl.textContent = userType === 'dealer' ? 'Dealer' : 'Seller';
+      }
+
+      // Fix: Fetch dashboard payload so that `listed_by` and other dashboard-specific fields are returned.
+      // Also append cache buster to completely circumvent browser HTTP caching
+      fetch(API_BASE + '/api/init?dashboard=1&_t=' + Date.now())
+        .then(r => r.json())
+        .then(data => {
+          if (data.status === 'success') {
+            globalCars = data.cars || [];
+            globalEnquiries = data.enquiries || [];
+            try {
+              globalWishlist = (window.mgDB && window.mgDB.getWishlist) ? window.mgDB.getWishlist() : [];
+            } catch (e) { globalWishlist = []; }
+            renderStats();
+            renderWishlist();
+
+            // Fetch views stats
+            fetch(API_BASE + '/api/cars/view-stats', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ user_mobile: currentUserMobile, role: userType })
+            })
+              .then(r => r.json())
+              .then(vdata => {
+                if (vdata.status === 'success') {
+                  globalViews = vdata.views || [];
+                }
+                renderUserListings();
+              }).catch(err => {
+                console.error(err);
+                renderUserListings();
+              });
+          } else {
+            fallbackToLocalData();
+          }
+        }).catch(err => {
+          console.error('API failed, falling back to local DB', err);
+          fallbackToLocalData();
+        });
+    }
+
+    function checkSellPermissions() {
+      if (userType === 'private') {
+        const userCars = globalCars.filter(c => c.listed_by === currentUserMobile);
+        if (userCars && userCars.length >= 1) {
+          showToast('⚠️ Individual sellers are restricted to exactly 1 car listing!');
+          return;
+        }
+      }
+      window.location.href = 'sell.html';
+    }
+
+    function renderStats() {
+      const userCars = globalCars.filter(c => c && c.listed_by === currentUserMobile);
+      const activeUserCars = userCars.filter(c => !c.is_sold && !c.is_deleted);
+      const statWishEl = document.getElementById('statWishlist');
+      if (statWishEl) statWishEl.textContent = globalWishlist.length;
+      const statListEl = document.getElementById('statListings');
+      if (statListEl) statListEl.textContent = activeUserCars.length;
+      const liveListEl = document.getElementById('totalLiveListings');
+      if (liveListEl) liveListEl.textContent = activeUserCars.length;
+
+      // Update Free Listing Usage
+      let currentLimit = userType === 'dealer' ? parseInt(window.mgDB.getSetting('dealer_listing_limit') || 30) : parseInt(window.mgDB.getSetting('individual_listing_limit') || 1);
+      
+      if (userType === 'dealer') {
+        const d = (window.mgDB.getDealers() || []).find(x => x.mobile === currentUserMobile);
+        if (d && d.override_listing_limit !== null && d.override_listing_limit !== undefined) {
+           currentLimit = parseInt(d.override_listing_limit);
+        }
+      } else {
+        const c = (window.mgDB.getCustomers() || []).find(x => x.mobile === currentUserMobile);
+        if (c && c.override_listing_limit !== null && c.override_listing_limit !== undefined) {
+           currentLimit = parseInt(c.override_listing_limit);
+        }
+      }
+
+      const usageTagEl = document.getElementById('usageTagText');
+      const usageProgressEl = document.getElementById('usageProgressBar');
+      if (usageTagEl && usageProgressEl) {
+          const usedCount = activeUserCars.length;
+          usageTagEl.textContent = `${usedCount} / ${currentLimit} ${userType === 'dealer' ? 'Active Listings Used' : 'Free Listing Used'}`;
+          const percentage = Math.min(100, Math.max(0, (usedCount / currentLimit) * 100));
+          usageProgressEl.style.width = `${percentage}%`;
+          usageProgressEl.style.background = percentage >= 100 ? '#EF4444' : (userType === 'dealer' ? '#10B981' : '#F97316');
+      }
+      
+      // Setup Enquiries
+      window.userEnquiries = [];
+      if (globalEnquiries) {
+        const allE = globalEnquiries;
+        userCars.forEach(car => {
+          const cNameLower = (car.name || car.title || '').toLowerCase();
+          const carEnquiries = allE.filter(e => e.car && (e.car.toLowerCase().includes(cNameLower) || cNameLower.includes(e.car.toLowerCase())));
+          carEnquiries.forEach(e => {
+            window.userEnquiries.push({
+              carName: car.name,
+              carImage: car.image || (car.images ? car.images[0] : ''),
+              name: e.name || 'Anonymous',
+              phone: e.mobile || 'No Contact',
+              date: e.date || 'Recently',
+              message: e.query || 'No message provided'
+            });
+          });
+        });
+      }
+      const badge = document.getElementById('qa-enq-badge');
+      if (badge) badge.textContent = window.userEnquiries.length;
+      const perfEnq = document.getElementById('totalEnquiriesStat');
+      if (perfEnq) perfEnq.textContent = window.userEnquiries.length;
+
+      // Update Mobile Stats
+      const mobWelcomeName = document.getElementById('mobileWelcomeName');
+      if (mobWelcomeName) {
+        try {
+          const userObj = JSON.parse(currentUser);
+          mobWelcomeName.textContent = (userObj.name || 'User').split(' ')[0];
+        } catch (e) {
+          mobWelcomeName.textContent = currentUser;
+        }
+      }
+      
+      const mobListingsEl = document.getElementById('mobileTotalListings');
+      if (mobListingsEl) mobListingsEl.textContent = userCars.length;
+      
+      const mobLiveCarsEl = document.getElementById('mobileLiveCars');
+      if (mobLiveCarsEl) mobLiveCarsEl.textContent = activeUserCars.length;
+      
+      const mobUsageTagEl = document.getElementById('mobileUsageTagText');
+      const mobUsageProgressEl = document.getElementById('mobileUsageProgressBar');
+      if (mobUsageTagEl && mobUsageProgressEl) {
+          const usedCount = activeUserCars.length;
+          mobUsageTagEl.textContent = `${usedCount} / ${currentLimit} ${userType === 'dealer' ? 'Active Listings Used' : 'Free Listing Used'}`;
+          const percentage = Math.min(100, Math.max(0, (usedCount / currentLimit) * 100));
+          mobUsageProgressEl.style.width = `${percentage}%`;
+          mobUsageProgressEl.style.background = percentage >= 100 ? '#EF4444' : (userType === 'dealer' ? '#10B981' : '#F97316');
+      }
+
+      const mobEnquiriesStat = document.getElementById('mobileTotalEnquiriesStat');
+      if (mobEnquiriesStat) mobEnquiriesStat.textContent = window.userEnquiries.length;
+
+      const mobLiveListingsStat = document.getElementById('mobileTotalLiveListings');
+      if (mobLiveListingsStat) mobLiveListingsStat.textContent = activeUserCars.length;
+    }
+
+    function renderWishlist() {
+      const list = globalWishlist;
+      const grid = document.getElementById('wishlistGrid');
+      if (!grid) return;
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; padding: 40px; text-align: center; color: var(--muted)">No saved cars yet. Browse our catalog and click "Save"!</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(id => {
+        const c = globalCars.find(car => car.id === id);
+        if (!c) return '';
+        return window.generateCarCardHTML(c, true);
+      }).join('');
+    }
+
+    function removeSaved(id) {
+      if (window.mgDB && window.mgDB.toggleWishlist) {
+        window.mgDB.toggleWishlist(id);
+      } else {
+        let wl = JSON.parse(localStorage.getItem('mg_wishlist') || '[]');
+        wl = wl.filter(x => x !== id);
+        localStorage.setItem('mg_wishlist', JSON.stringify(wl));
+      }
+      globalWishlist = globalWishlist.filter(x => x !== id);
+      showToast('❌ Removed from saved list');
+      renderStats();
+      renderWishlist();
+    }
+
+    function renderUserListings() {
+      const normalizeMobile = (m) => m ? String(m).replace(/\D/g, '').slice(-10) : '';
+      const currentNorm = normalizeMobile(currentUserMobile);
+      let activeCars = globalCars.filter(c => c && (!c.is_sold) && (!c.is_deleted) && normalizeMobile(c.listed_by) === currentNorm);
+      const searchInput = document.getElementById('inp-active-search');
+      if (searchInput && searchInput.value) {
+        const query = searchInput.value.toLowerCase().trim();
+        activeCars = activeCars.filter(c => {
+          const nameMatch = (c.name || '').toLowerCase().includes(query) || (c.title || '').toLowerCase().includes(query);
+          const regMatch = (c.reg_no || '').toLowerCase().includes(query);
+          return nameMatch || regMatch;
+        });
+      }
+      console.log('Rendering active cars:', activeCars.length, 'Total cars:', globalCars.length, 'Mobile:', currentUserMobile, 'Norm:', currentNorm);
+
+      const activeContainer = document.getElementById('activeListingsContainer');
+      const footer = document.getElementById('myListedFooter');
+      const countText = document.getElementById('myListedCount');
+      if (activeContainer) {
+        if (activeCars.length === 0) {
+          activeContainer.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 60px 20px; border: none;">
+            <div style="margin-bottom: 24px; font-size: 16px; font-weight: 600; color: var(--charcoal);">Ready to sell your car?</div>
+            <a href="sell.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; background: var(--primary); color: #fff; border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(249,115,22,0.2);">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Start Listing
+            </a>
+          </td></tr>`;
+          if (footer) footer.style.display = 'none';
+        } else {
+          try {
+            activeContainer.innerHTML = activeCars.map(c => createListingCard(c)).join('');
+          } catch (err) {
+            console.error('Error rendering listing card:', err);
+            activeContainer.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:red;">Error loading listing data</td></tr>`;
+          }
+          if (footer) {
+            footer.style.display = 'flex';
+            if (countText) countText.textContent = `Showing 1 to ${activeCars.length} of ${activeCars.length} cars`;
+          }
+
+          // update total views in bottom grid
+          const totalViews = globalViews.length;
+          const el = document.getElementById('totalViews');
+          if (el) el.textContent = totalViews;
+        }
+      }
+
+      // Render history dynamically from database
+      const soldHistory = globalCars.filter(c => c && c.is_sold && normalizeMobile(c.listed_by) === currentNorm);
+      const delHistory = globalCars.filter(c => c && c.is_deleted && !c.is_sold && normalizeMobile(c.listed_by) === currentNorm);
+
+      const soldCont = document.getElementById('soldCarsContainer');
+      const sfooter = document.getElementById('soldFooter');
+      const scountText = document.getElementById('soldCount');
+
+      const delCont = document.getElementById('deletedCarsContainer');
+      const dfooter = document.getElementById('deletedFooter');
+      const dcountText = document.getElementById('deletedCount');
+
+      if (soldCont) {
+        if (soldHistory.length === 0) {
+          soldCont.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--muted); border: none;">No sold cars yet.</td></tr>`;
+          if (sfooter) sfooter.style.display = 'none';
+        } else {
+          try {
+            soldCont.innerHTML = soldHistory.map(c => createHistoryCard(c, 'sold')).join('');
+          } catch (err) {
+            console.error('Error rendering sold card:', err);
+            soldCont.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:red;">Error loading sold data</td></tr>`;
+          }
+          if (sfooter) {
+            sfooter.style.display = 'flex';
+            if (scountText) scountText.textContent = `Showing 1 to ${soldHistory.length} of ${soldHistory.length} cars`;
+          }
+        }
+      }
+      if (delCont) {
+        if (delHistory.length === 0) {
+          delCont.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 40px; color: var(--muted); border: none;">No deleted listings yet.</td></tr>`;
+          if (dfooter) dfooter.style.display = 'none';
+        } else {
+          try {
+            delCont.innerHTML = delHistory.map(c => createHistoryCard(c, 'deleted')).join('');
+          } catch (err) {
+            console.error('Error rendering deleted card:', err);
+            delCont.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:30px; color:red;">Error loading deleted data</td></tr>`;
+          }
+          if (dfooter) {
+            dfooter.style.display = 'flex';
+            if (dcountText) dcountText.textContent = `Showing 1 to ${delHistory.length} of ${delHistory.length} cars`;
+          }
+        }
+      }
+
+      // Update mobile views
+      const mobViewsEl = document.getElementById('mobileTotalViews');
+      if (mobViewsEl) mobViewsEl.textContent = globalViews.length;
+      
+      try {
+        renderMobileListings();
+      } catch (err) {
+        console.error('Error rendering mobile listings:', err);
+      }
+    }
+
+    function createListingCard(c) {
+      const carViews = globalViews.filter(v => v.car_id === c.id);
+      const viewCount = carViews.length;
+
+      let carEnquiries = [];
+      if (window.mgDB && window.mgDB.getEnquiries) {
+        const allE = window.mgDB.getEnquiries();
+        const cNameLower = (c.name || c.title || '').toLowerCase();
+        carEnquiries = allE.filter(e => e.car && (e.car.toLowerCase().includes(cNameLower) || cNameLower.includes(e.car.toLowerCase())));
+      }
+      const enquiriesCount = carEnquiries.length;
+
+      const formatPrice = (p, pN) => {
+        if (pN) return parseInt(pN).toLocaleString('en-IN');
+        if (String(p).includes(',')) return p;
+        if (!isNaN(parseFloat(p)) && parseFloat(p) < 100) return parseFloat(p) * 100000;
+        return p;
+      };
+
+      const pVal = formatPrice(c.price, c.priceN);
+      const priceText = c.isNew ? c.price : '₹ ' + (typeof pVal === 'number' ? pVal.toLocaleString('en-IN') : pVal);
+      
+      let listDate = 'N/A';
+      if (c.created_at) {
+        let dateStr = c.created_at;
+        if (typeof dateStr === 'string' && dateStr.includes(' ')) {
+          dateStr = dateStr.replace(' ', 'T'); // Fix Safari issue
+        }
+        const d = new Date(dateStr);
+        if (!isNaN(d.getTime())) {
+          const dd = String(d.getDate()).padStart(2, '0');
+          const mm = String(d.getMonth() + 1).padStart(2, '0');
+          const yy = String(d.getFullYear()).slice(-2);
+          listDate = `${dd}-${mm}-${yy}`;
+        } else {
+          listDate = c.created_at.split(' ')[0];
+        }
+      } else {
+        const today = new Date();
+        listDate = `${String(today.getDate()).padStart(2, '0')}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getFullYear()).slice(-2)}`;
+      }
+      const kmText = c.km || '15000 km';
+      const variant = c.variant || 'SX Diesel';
+      const fuel = c.fuel || 'Petrol';
+
+      return `
+        <tr>
+          <td>
+            <div class="car-detail-cell">
+              <img src="${c.image || 'sell-illustration.png'}" class="car-detail-img" alt="${c.name}" onerror="this.src='sell-illustration.png'">
+              <div class="car-detail-text">
+                <h4>${c.name || c.title || 'Unknown Car'}</h4>
+                <p>${variant} · ${kmText}<br><span style="color:#9CA3AF;">${c.reg_no || 'Reg No. N/A'}</span></p>
+              </div>
+            </div>
+          </td>
+          <td>${priceText}</td>
+          <td><div onclick="showVisitorDetails(${c.id}, '${(c.name || 'Vehicle').replace(/'/g, "\\'")}')" style="display:flex;align-items:center;gap:6px;color:#4B5563;cursor:pointer;"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> ${viewCount}</div></td>
+          <td><div onclick="showEnquiriesModal(${c.id}, '${(c.name || 'Vehicle').replace(/'/g, "\\'")}')" style="display:flex;align-items:center;gap:6px;color:#4B5563;cursor:pointer;"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> ${enquiriesCount}</div></td>
+          <td><span style="color:#6B7280;">${listDate}</span></td>
+          <td><span class="status-badge status-live">Live</span></td>
+          <td>
+            <div class="action-group">
+              <button class="action-btn" onclick="openEditModal(${c.id})" title="Edit"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Edit</button>
+              <button class="action-btn" onclick="markAsSoldDirect(${c.id})" title="Mark as Sold" style="color: #10B981; border-color: #D1FAE5; background: #ECFDF5;"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Sold</button>
+              <button class="action-btn" onclick="confirmRemoveListing(${c.id})" title="Delete Listing" style="color: #EF4444; border-color: #FEE2E2; background: #FEF2F2;"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Delete</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+    function createHistoryCard(c, type) {
+      const formatPrice = (p, pN) => {
+        if (pN) return parseInt(pN).toLocaleString('en-IN');
+        if (String(p).includes(',')) return p;
+        if (!isNaN(parseFloat(p)) && parseFloat(p) < 100) return parseFloat(p) * 100000;
+        return p;
+      };
+      const pVal = formatPrice(c.price, c.priceN);
+      const priceText = c.isNew ? c.price : '₹ ' + (typeof pVal === 'number' ? pVal.toLocaleString('en-IN') : pVal);
+      const kmText = c.km || '28000 km';
+      const variant = c.variant || 'V CVT Petrol';
+      const reg = c.reg_no || 'Not Available';
+
+      if (type === 'sold') {
+        const soldDate = c.sold_at ? new Date(c.sold_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently';
+        const duration = 'N/A';
+        const carViews = globalViews ? globalViews.filter(v => v.car_id === c.id) : [];
+        const views = carViews.length;
+
+        let carEnquiries = [];
+        if (window.mgDB && window.mgDB.getEnquiries) {
+          const allE = window.mgDB.getEnquiries();
+          const cNameLower = (c.name || c.title || '').toLowerCase();
+          carEnquiries = allE.filter(e => e.car && (e.car.toLowerCase().includes(cNameLower) || cNameLower.includes(e.car.toLowerCase())));
+        }
+        const enquiries = carEnquiries.length;
+
+        return `
+          <tr>
+            <td>
+              <div class="car-detail-cell">
+                <img src="${c.image || 'sell-illustration.png'}" class="car-detail-img" alt="${c.name}" onerror="this.src='sell-illustration.png'">
+                <div class="car-detail-text">
+                  <h4>${c.name || c.title || 'Unknown Car'}</h4>
+                  <p>${variant} · ${kmText}<br><span style="color:#9CA3AF;">${reg}</span></p>
+                </div>
+              </div>
+            </td>
+            <td><span style="color:#10B981; font-weight:700;">${priceText}</span></td>
+            <td><span style="color:#6B7280;">${soldDate}</span></td>
+            <td><span style="color:#6B7280; font-weight:600;">${duration}</span></td>
+            <td><div onclick="showVisitorDetails(${c.id}, '${(c.name || 'Vehicle').replace(/'/g, "\\'")}')" style="display:flex;align-items:center;gap:6px;color:#4B5563;cursor:pointer;"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> ${views}</div></td>
+            <td><div onclick="showEnquiriesModal(${c.id}, '${(c.name || 'Vehicle').replace(/'/g, "\\'")}')" style="display:flex;align-items:center;gap:6px;color:#4B5563;cursor:pointer;"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> ${enquiries}</div></td>
+            <td>
+              <button class="action-btn" onclick="showToast('Loading details...')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> View Details</button>
+            </td>
+          </tr>
+        `;
+      } else {
+        // deleted
+        const deletedDate = c.deleted_at ? new Date(c.deleted_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently';
+
+        return `
+          <tr>
+            <td>
+              <div class="car-detail-cell">
+                <img src="${c.image || 'sell-illustration.png'}" class="car-detail-img" alt="${c.name}" onerror="this.src='sell-illustration.png'">
+                <div class="car-detail-text">
+                  <h4>${c.name || c.title || 'Unknown Car'}</h4>
+                  <p>${variant} · ${kmText}<br><span style="color:#9CA3AF;">${reg}</span></p>
+                </div>
+              </div>
+            </td>
+            <td>${priceText}</td>
+            <td><span style="color:#6B7280;">${deletedDate}</span></td>
+            <td><span class="status-badge status-deleted">Manually Deleted</span></td>
+            <td>
+              <button class="action-btn" onclick="showToast('Loading details...')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> View Details</button>
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function showVisitorDetails(carId, carName) {
+      const carViews = globalViews.filter(v => v.car_id === carId);
+      document.getElementById('visitorModalTitle').textContent = `Views: ${carName}`;
+      document.getElementById('visitorModalSub').textContent = `Total unique/repeat views: ${carViews.length}`;
+
+      const vtbody = document.getElementById('visitorTableBody');
+      if (carViews.length === 0) {
+        vtbody.innerHTML = `<tr><td colspan="3" style="text-align: center; padding: 20px; color: var(--muted);">No views recorded yet.</td></tr>`;
+      } else {
+        vtbody.innerHTML = carViews.map(v => `
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 12px 10px;">${v.user_name || 'Guest'}</td>
+            <td style="padding: 12px 10px;">${v.user_mobile || 'N/A'}</td>
+            <td style="padding: 12px 10px; color: var(--muted);">${v.viewed_at || '—'}</td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('visitorModal').classList.add('show');
+    }
+
+    function showEnquiriesModal(carId, carName) {
+      document.getElementById('enquiriesModalTitle').textContent = `Enquiries: ${carName}`;
+
+      let carEnquiries = [];
+      if (window.mgDB && window.mgDB.getEnquiries) {
+        const allE = window.mgDB.getEnquiries();
+        const cNameLower = (carName || '').toLowerCase();
+        carEnquiries = allE.filter(e => e.car && (e.car.toLowerCase().includes(cNameLower) || cNameLower.includes(e.car.toLowerCase())));
+      }
+
+      const displayEnquiries = carEnquiries;
+      const enquiriesCount = displayEnquiries.length;
+
+      document.getElementById('enquiriesModalSub').textContent = `Total enquiries received: ${enquiriesCount}`;
+
+      const etbody = document.getElementById('enquiriesTableBody');
+      if (enquiriesCount === 0) {
+        etbody.innerHTML = `<tr><td colspan="3" style="text-align: center; padding: 20px; color: var(--muted);">No enquiries yet.</td></tr>`;
+      } else {
+        etbody.innerHTML = displayEnquiries.map(e => `
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 12px 10px;">
+              <div style="font-weight:600; color:var(--charcoal);">${e.name || 'Anonymous'}</div>
+              <div style="font-size:12px; color:var(--primary); margin-top:4px; font-weight:500;">${e.mobile || 'No Contact'}</div>
+            </td>
+            <td style="padding: 12px 10px; color: var(--text);">${e.query || 'No message provided'}</td>
+            <td style="padding: 12px 10px; color: var(--muted);">${e.date || 'Recently'}</td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('enquiriesModal').classList.add('show');
+    }
+
+    function downloadEnquiriesPDF() {
+      const carName = document.getElementById('enquiriesModalTitle').textContent.replace('Enquiries: ', '');
+
+      const tbody = document.getElementById('enquiriesTableBody');
+      if (tbody.innerHTML.includes('No enquiries yet')) {
+        showToast('⚠️ No enquiries to download.');
+        return;
+      }
+
+      showToast('Generating PDF... Please wait.');
+
+      const imagesToLoad = [
+        { src: 'logo.png', id: 'logo' },
+        { src: 'blue_car.png', id: 'car' },
+        { src: 'orange_calendar.png', id: 'calendar' },
+        { src: 'profile_icon.png', id: 'profile' }
+      ];
+
+      const loadedImages = {};
+      let loadCount = 0;
+      let generateTriggered = false;
+
+      function triggerGenerate() {
+        if (!generateTriggered) {
+          generateTriggered = true;
+          generatePDF(loadedImages);
+        }
+      }
+
+      imagesToLoad.forEach(imgData => {
+        const img = new Image();
+        img.src = imgData.src;
+        img.onload = () => {
+          loadedImages[imgData.id] = img;
+          loadCount++;
+          if (loadCount === imagesToLoad.length) triggerGenerate();
+        };
+        img.onerror = () => {
+          loadCount++;
+          if (loadCount === imagesToLoad.length) triggerGenerate();
+        }
+      });
+      setTimeout(triggerGenerate, 1500);
+
+      function generatePDF(images) {
+        try {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+
+          const pBlue = [15, 43, 110]; // #0f2b6e
+          const pOrange = [249, 115, 22]; // #f97316
+          const tGray = [100, 116, 139]; // #64748b
+
+          // Top right design
+          doc.setFillColor(...pBlue);
+          doc.triangle(180, 0, 210, 0, 210, 30, 'F');
+          doc.setFillColor(...pOrange);
+          doc.triangle(200, 0, 210, 0, 210, 10, 'F');
+
+          const logoImg = images['logo'];
+          const carImg = images['car'];
+          const calImg = images['calendar'];
+          const profImg = images['profile'];
+
+          // Header Logo
+          if (logoImg) {
+            const targetWidthMm = 80 * 0.264583; // 80px to mm
+            const aspect = logoImg.height / logoImg.width;
+            const targetHeightMm = targetWidthMm * aspect;
+            doc.addImage(logoImg, 'PNG', 14, 15, targetWidthMm, targetHeightMm);
+          }
+
+          // Continuous Orange Line
+          doc.setDrawColor(...pOrange);
+          doc.setLineWidth(0.6);
+          doc.line(14, 32, 105, 32);
+
+          // Title
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(22);
+          doc.setTextColor(...pBlue);
+          doc.text("Enquiries Report", 60, 22);
+
+          // Subtitle
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(10);
+          doc.setTextColor(...tGray);
+          doc.text("Your leads. Your opportunities.", 60, 28);
+
+          // Left Card (Vehicle)
+          doc.setFillColor(244, 247, 252);
+          doc.setDrawColor(226, 232, 240);
+          doc.setLineWidth(0.3);
+          doc.roundedRect(14, 40, 85, 26, 2, 2, 'FD');
+
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(10);
+          doc.setTextColor(...pBlue);
+          doc.text("Vehicle", 19, 48);
+          doc.setDrawColor(...pBlue);
+          doc.line(19, 50, 44, 50);
+
+          // Left Card Circle
+          doc.setFillColor(226, 235, 248);
+          doc.circle(27, 58, 6, 'F');
+          if (carImg) {
+            doc.addImage(carImg, 'PNG', 21.5, 52.5, 11, 11);
+          }
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8);
+          doc.setTextColor(...tGray);
+          doc.text("Listed Vehicle", 37, 56);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(10);
+          doc.setTextColor(...pBlue);
+          doc.text(carName.length > 30 ? carName.substring(0, 27) + '...' : carName, 37, 61);
+
+          // Right Card (Report Summary)
+          doc.setFillColor(255, 248, 243);
+          doc.setDrawColor(253, 235, 222);
+          doc.roundedRect(105, 40, 90, 26, 2, 2, 'FD');
+
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(10);
+          doc.setTextColor(...pOrange);
+          doc.text("Report Summary", 110, 48);
+          doc.setDrawColor(...pOrange);
+          doc.line(110, 50, 135, 50);
+
+          // Right Card Circle
+          doc.setFillColor(254, 225, 205);
+          doc.circle(118, 58, 6, 'F');
+          if (calImg) {
+            doc.addImage(calImg, 'PNG', 114, 54, 8, 8);
+          }
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8);
+          doc.setTextColor(...tGray);
+          doc.text("Report Generated On", 128, 56);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(10);
+          doc.setTextColor(...pBlue);
+          const dateStr = new Date().toLocaleString('en-IN', { dateStyle: 'long', timeStyle: 'short' });
+          doc.text(dateStr, 128, 61);
+
+          // Section title
+          doc.setFillColor(...pBlue);
+          doc.circle(19, 80, 5, 'F');
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(12);
+          doc.setTextColor(...pBlue);
+          doc.text("Enquiries List", 28, 82);
+          doc.setDrawColor(...pOrange);
+          doc.setLineWidth(0.6);
+          doc.line(28, 85, 55, 85);
+
+          // Extract Data
+          const rows = [];
+          const trs = tbody.querySelectorAll('tr');
+          let index = 1;
+          trs.forEach(tr => {
+            const tds = tr.querySelectorAll('td');
+            if (tds.length === 3) {
+              const nameEl = tds[0].querySelector('div:nth-child(1)');
+              const mobileEl = tds[0].querySelector('div:nth-child(2)');
+              const buyer = (nameEl ? nameEl.textContent : '') + '\n' + (mobileEl ? mobileEl.textContent : '');
+              const query = tds[1].textContent;
+              const date = tds[2].textContent;
+              rows.push([index++, buyer, query, date]);
+            } else if (tds.length === 1) {
+              rows.push([{ content: tds[0].textContent, colSpan: 4, styles: { halign: 'center' } }]);
+            }
+          });
+
+          // Add Table
+          doc.autoTable({
+            startY: 92,
+            head: [['#', 'Buyer Details', 'Query / Message', 'Date']],
+            body: rows,
+            theme: 'grid',
+            headStyles: {
+              fillColor: pBlue,
+              textColor: [255, 255, 255],
+              fontStyle: 'bold',
+              halign: 'left',
+              valign: 'middle'
+            },
+            styles: {
+              fontSize: 9,
+              cellPadding: 6,
+              textColor: [30, 41, 59],
+              lineColor: [226, 232, 240],
+              lineWidth: 0.1
+            },
+            columnStyles: {
+              0: { cellWidth: 15, halign: 'center', fontStyle: 'bold' },
+              1: { cellWidth: 55 },
+              2: { cellWidth: 'auto' },
+              3: { cellWidth: 40 }
+            },
+            didParseCell: function (data) {
+              if (data.section === 'body' && data.column.index === 1 && data.cell.raw !== '') {
+                data.cell.styles.cellPadding = { top: 6, left: 20, right: 6, bottom: 6 };
+              }
+              if (data.section === 'body' && data.column.index === 0) {
+                data.cell.styles.fontStyle = 'bold';
+                data.cell.styles.textColor = pBlue;
+              }
+            },
+            didDrawCell: function (data) {
+              if (data.section === 'body' && data.column.index === 1 && data.cell.raw && data.cell.raw !== '') {
+                const cy = data.cell.y + (data.cell.height / 2);
+                const cx = data.cell.x + 10;
+                if (profImg) {
+                  // Draw only the profile icon, sizing it correctly for the row
+                  doc.addImage(profImg, 'PNG', cx - 7.5, cy - 6.5, 13, 13);
+                }
+              }
+            }
+          });
+
+          // Footer
+          const finalY = doc.lastAutoTable.finalY + 15;
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8);
+          doc.setTextColor(...tGray);
+          doc.text("Note: This report contains enquiry details received for the above vehicle listing.", 105, finalY, { align: "center" });
+
+          const pageHeight = doc.internal.pageSize.height || doc.internal.pageSize.getHeight();
+
+          doc.setDrawColor(...pOrange);
+          doc.setLineWidth(0.5);
+          doc.line(14, pageHeight - 15, 196, pageHeight - 15);
+
+          doc.setFontSize(9);
+          doc.setTextColor(...tGray);
+          doc.text("+91 98765 43210", 25, pageHeight - 8);
+          doc.text("support@marketguru.hp.com", 75, pageHeight - 8);
+
+          doc.setFillColor(...pBlue);
+          doc.rect(140, pageHeight - 15, 70, 15, 'F');
+          doc.setTextColor(255, 255, 255);
+          doc.text("www.marketguru.hp.com", 155, pageHeight - 6);
+
+          doc.save(`Enquiries_${carName.replace(/[^a-z0-9]/gi, '_')}.pdf`);
+          showToast('✅ PDF Downloaded Successfully');
+        } catch (err) {
+          console.error(err);
+          showToast('❌ Error generating PDF');
+        }
+      }
+    }
+
+    function addToHistory(carId, type) {
+      const car = globalCars.find(c => c.id === carId) || mgDB.getCarById(carId);
+      if (!car) return;
+      const key = type === 'sold' ? 'mg_sold_cars' : 'mg_deleted_cars';
+      let history = [];
+      try { history = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { }
+      // remove if exists in other
+      const otherKey = type === 'sold' ? 'mg_deleted_cars' : 'mg_sold_cars';
+      let otherHistory = [];
+      try { otherHistory = JSON.parse(localStorage.getItem(otherKey) || '[]'); } catch (e) { }
+      otherHistory = otherHistory.filter(c => c.id !== car.id);
+      localStorage.setItem(otherKey, JSON.stringify(otherHistory));
+
+      // append if not already there
+      if (!history.find(c => c.id === car.id)) {
+        history.unshift(car);
+        localStorage.setItem(key, JSON.stringify(history));
+      }
+    }
+
+    function markAsSoldDirect(carId) {
+      const car = globalCars.find(c => c.id === carId);
+      if (car) {
+        mgDB.markSold(carId, currentUserMobile);
+        showToast('🎉 Car marked as sold!');
+        setTimeout(initDashboard, 500); // Re-fetch all data and re-render
+      }
+    }
+
+    /* --- Modal Handlers --- */
+    async function openEditModal(carId) {
+      const car = globalCars.find(c => c.id === carId);
+      if (!car) return;
+      
+      if (!car.images || car.images.length === 0) {
+        const fullCar = await mgDB.getCarByIdAsync(carId);
+        if (fullCar && fullCar.images && fullCar.images.length > 0) {
+          car.images = fullCar.images;
+        }
+      }
+      
+      document.getElementById('editCarId').value = carId;
+      document.getElementById('editModalCarName').textContent = 'Editing: ' + car.name;
+      document.getElementById('editPrice').value = car.price || '';
+      document.getElementById('editKm').value = car.km || '';
+      document.getElementById('editDesc').value = car.description || car.desc || '';
+      if (document.getElementById('feature-tags-container')) {
+        window.selectedFeatures = [...(car.features || [])];
+        renderFeatureTags();
+      }
+
+      // Photos logic
+      const pc = document.getElementById('editPhotosContainer');
+      if (pc) {
+        pc.innerHTML = `
+          <div style="width: 80px; height: 60px; border-radius: 6px; border: 1.5px dashed var(--border); display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--muted); cursor: pointer; background: #f8faFC; transition: 0.2s;" onclick="document.getElementById('editPhotoUpload').click()" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#f8faFC'">
+            +
+          </div>
+        `;
+        let imagesToLoad = [];
+        if (car.images && car.images.length > 0) {
+          imagesToLoad = car.images;
+        } else if (car.image) {
+          imagesToLoad = [car.image];
+        }
+
+        if (imagesToLoad.length > 0) {
+          for (let i = imagesToLoad.length - 1; i >= 0; i--) {
+            const imgUrl = imagesToLoad[i];
+            const existingPhoto = document.createElement('div');
+            existingPhoto.style = "position: relative; width: 80px; height: 80px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border);";
+            existingPhoto.innerHTML = `
+                  <img src="${imgUrl}" style="width: 100%; height: 100%; object-fit: cover;">
+                  <button style="position: absolute; top: 0; right: 0; background: #EF4444; color: white; border: none; border-bottom-left-radius: 6px; width: 24px; height: 24px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold;" onclick="this.parentElement.remove(); window.currentEditCarPhotosAdded=true; showToast('Photo deleted'); event.preventDefault();">×</button>
+                `;
+            pc.insertBefore(existingPhoto, pc.firstChild);
+          }
+        } else {
+          const existingPhoto = document.createElement('div');
+          existingPhoto.style = "position: relative; width: 80px; height: 80px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border);";
+          existingPhoto.innerHTML = `
+              <div style="width: 100%; height: 100%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 24px;">${car.emoji || '🚗'}</div>
+            `;
+          pc.insertBefore(existingPhoto, pc.firstChild);
+        }
+        window.currentEditCarPhotosAdded = false; // Reset the dirty flag
+      }
+
+      document.getElementById('editPriceModal').classList.add('show');
+    }
+
+    window.selectedFeatures = [];
+    window.availableFeatures = [
+      "New Tyres", "360 Degree Camera", "Ventilated Seat", "Rear ac vents", 
+      "Spare wheel non used", "Non accident chassis", "Under company warranty", 
+      "Cruise Control", "Adas feature", "Rear parking sensor", "Company Tyre", 
+      "Double keys", "Company paint", "Guaranteed kilometer", "Alloy wheels", 
+      "Sequential cng", "Push start", "Rear parking camera",
+      "Panoramic Sunroof", "Apple CarPlay/ Android Auto", "Automatic Climate Control",
+      "Tyre Pressure Monitoring System (TPMS)", "Auto Folding ORVM"
+    ];
+
+    window.toggleFeatureDropdown = function(e) {
+      if (e) e.stopPropagation();
+      const list = document.getElementById('feature-dropdown-list');
+      if (!list) return;
+      if (list.style.display === 'none') {
+        list.style.display = 'block';
+        window.renderFeatureDropdownList();
+      } else {
+        list.style.display = 'none';
+      }
+    };
+
+    window.renderFeatureDropdownList = function() {
+      const list = document.getElementById('feature-dropdown-list');
+      if (!list) return;
+      list.innerHTML = window.availableFeatures.map(f => {
+        const isSelected = window.selectedFeatures.includes(f);
+        return `<div onclick="addFeatureTagCustom('${f}', event)" style="padding: 10px 12px; font-size: 14px; cursor: pointer; border-bottom: 1px solid #f1f5f9; color: ${isSelected ? '#94a3b8' : '#334155'}; background: ${isSelected ? '#f8fafc' : '#fff'}; display: flex; justify-content: space-between; align-items: center;" onmouseover="if(!${isSelected}) this.style.background='#f1f5f9'" onmouseout="if(!${isSelected}) this.style.background='#fff'">
+          ${f} ${isSelected ? '<span style="color:#10b981;font-weight:bold;">✓</span>' : ''}
+        </div>`;
+      }).join('') + `
+        <div onclick="addCustomFeatureManual(event)" style="padding: 10px 12px; font-size: 14px; cursor: pointer; border-bottom: 1px solid #f1f5f9; color: var(--primary); background: #fff7ed; font-weight: 700; text-align: center;" onmouseover="this.style.background='#fbd38d'; this.style.color='#fff';" onmouseout="this.style.background='#fff7ed'; this.style.color='var(--primary)';">
+          + Add (Other)
+        </div>
+      `;
+    };
+
+    window.addFeatureTagCustom = function(val, e) {
+      if (e) e.stopPropagation();
+      if (val && !window.selectedFeatures.includes(val)) {
+        window.selectedFeatures.push(val);
+        window.renderFeatureTags();
+        window.renderFeatureDropdownList();
+      }
+    };
+
+    window.removeFeatureTag = function(val) {
+      window.selectedFeatures = window.selectedFeatures.filter(f => f !== val);
+      window.renderFeatureTags();
+      window.renderFeatureDropdownList();
+    };
+
+    window.renderFeatureTags = function() {
+      const container = document.getElementById('feature-tags-container');
+      if (!container) return;
+      container.innerHTML = window.selectedFeatures.map(f => {
+        return `<div style="background: rgba(249,115,22,0.1); color: var(--primary); font-size: 12px; padding: 6px 12px; border-radius: 20px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+          ${f}
+          <span onclick="removeFeatureTag('${f}')" style="cursor: pointer; color: var(--primary); font-weight: bold;">×</span>
+        </div>`;
+      }).join('');
+    };
+
+    window.addCustomFeatureManual = function(e) {
+      if (e) e.stopPropagation();
+      document.getElementById('customFeatureModal').classList.add('show');
+      document.getElementById('custom-feature-input').value = '';
+      setTimeout(() => document.getElementById('custom-feature-input').focus(), 100);
+      const list = document.getElementById('feature-dropdown-list');
+      if (list) list.style.display = 'none';
+    };
+
+    window.submitCustomFeature = function() {
+      const input = document.getElementById('custom-feature-input');
+      const val = input.value.trim();
+      if (val !== '') {
+        if (!window.availableFeatures.includes(val)) {
+           window.availableFeatures.push(val);
+        }
+        if (!window.selectedFeatures.includes(val)) {
+           window.selectedFeatures.push(val);
+        }
+        window.renderFeatureTags();
+      }
+      document.getElementById('customFeatureModal').classList.remove('show');
+    };
+
+    document.addEventListener('click', function(e) {
+      const list = document.getElementById('feature-dropdown-list');
+      const selectBox = document.getElementById('feature-custom-select');
+      if (list && list.style.display === 'block') {
+        if (!list.contains(e.target) && (!selectBox || !selectBox.contains(e.target))) {
+          list.style.display = 'none';
+        }
+      }
+    });
+
+    function saveEditPrice() {
+      const carId = parseInt(document.getElementById('editCarId').value);
+      const price = document.getElementById('editPrice').value.trim();
+      const km = document.getElementById('editKm').value.trim();
+      const desc = document.getElementById('editDesc').value.trim();
+
+      if (!price || parseFloat(price) <= 0) {
+        showToast('⚠️ Please enter a valid price!');
+        return;
+      }
+
+      const updates = {
+        price: parseFloat(price).toFixed(2),
+        priceN: Math.round(parseFloat(price) * 100000)
+      };
+      if (km) updates.km = km;
+      if (desc) updates.description = desc;
+
+      if (document.getElementById('feature-tags-container')) {
+        updates.features = [...(window.selectedFeatures || [])];
+      }
+
+      if (window.currentEditCarPhotosAdded) {
+        const imgs = Array.from(document.querySelectorAll('#editPhotosContainer img'));
+        if (imgs.length > 0) {
+          updates.images = imgs.map(img => img.src);
+          updates.image = updates.images[0];
+        } else {
+          updates.images = [];
+          updates.image = null;
+        }
+      }
+
+      showToast('💾 Saving changes...');
+
+      const success = mgDB.updateListing(carId, updates, currentUserMobile);
+      if (success) {
+        closeModal('editPriceModal');
+        showToast('✅ Listing updated successfully!');
+        initDashboard(); // Re-fetch all data and re-render
+      } else {
+        // Fallback for cars not in user_cars (e.g. default cars for demo)
+        const car = globalCars.find(c => c.id === carId);
+        if (car) {
+          Object.assign(car, updates);
+          closeModal('editPriceModal');
+          showToast('✅ Listing updated successfully (Local session)!');
+          initDashboard();
+        } else {
+          showToast('❌ Failed to save. Please try again.');
+        }
+      }
+    }
+
+    function confirmRemoveListing(carId) {
+      const car = mgDB.getCarById(carId);
+      if (!car) return;
+      document.getElementById('removeCarId').value = carId;
+      document.getElementById('removeModalCarName').textContent = 'Removing: ' + car.name;
+      document.getElementById('confirmRemoveModal').classList.add('show');
+    }
+
+    function doRemoveListing(markAsSold) {
+      const carId = parseInt(document.getElementById('removeCarId').value);
+      showToast(markAsSold ? '✅ Marking as sold...' : '🗑️ Removing listing...');
+      
+      let success = false;
+      if (markAsSold) {
+        success = mgDB.markSold(carId, currentUserMobile);
+      } else {
+        success = mgDB.removeListing(carId, currentUserMobile);
+      }
+      
+      if (success) {
+        closeModal('confirmRemoveModal');
+        showToast(markAsSold ? '🎉 Car marked as sold!' : '✅ Listing removed successfully!');
+        setTimeout(initDashboard, 500); // Re-fetch to get correct state
+      } else {
+        showToast('❌ Could not process request. Please try again.');
+      }
+    }
+
+    function openProfileModal() {
+      // Actively fetch from DB to ensure freshest data
+      const freshProfile = mgDB.getProfile(currentUserMobile, userType);
+      if (freshProfile) {
+        localStorage.setItem('mg_current_user_email', freshProfile.email || '');
+        localStorage.setItem('mg_current_user_city', freshProfile.city || '');
+        if (freshProfile.name) {
+          localStorage.setItem('mg_current_user', freshProfile.name);
+          currentUser = freshProfile.name;
+        }
+        if (userType === 'dealer') {
+          localStorage.setItem('mg_current_user_address', freshProfile.address || '');
+          localStorage.setItem('mg_current_user_state', freshProfile.state || '');
+        }
+      }
+
+      document.getElementById('editProfileName').value = currentUser;
+      document.getElementById('editProfilePhone').value = currentUserMobile;
+      document.getElementById('editProfileEmail').value = localStorage.getItem('mg_current_user_email') || '';
+      document.getElementById('editProfileCity').value = localStorage.getItem('mg_current_user_city') || '';
+      
+      const isDealer = (userType === 'dealer');
+      document.getElementById('profileNameLabel').textContent = isDealer ? 'Dealership Name' : 'Full Name';
+      document.getElementById('profileEmailLabel').textContent = isDealer ? 'Email (Optional)' : 'Email Address';
+      document.getElementById('profileAddressContainer').style.display = isDealer ? 'block' : 'none';
+      document.getElementById('profileStateContainer').style.display = isDealer ? 'block' : 'none';
+
+      if (isDealer) {
+          document.getElementById('editProfileAddress').value = localStorage.getItem('mg_current_user_address') || '';
+          document.getElementById('editProfileState').value = localStorage.getItem('mg_current_user_state') || 'Gujarat';
+      }
+
+      document.getElementById('profileModal').classList.add('show');
+    }
+
+    function saveProfile() {
+      const newName = document.getElementById('editProfileName').value.trim();
+      const newEmail = document.getElementById('editProfileEmail').value.trim();
+      const newCity = document.getElementById('editProfileCity').value.trim();
+      
+      let newAddress = '';
+      let newState = '';
+      if (userType === 'dealer') {
+          newAddress = document.getElementById('editProfileAddress').value.trim();
+          newState = document.getElementById('editProfileState').value.trim();
+      }
+
+      if (!newName) {
+        showToast('⚠️ Name cannot be empty!');
+        return;
+      }
+
+      showToast('💾 Saving profile...');
+      const success = mgDB.updateProfile({
+        mobile: currentUserMobile,
+        name: newName,
+        email: newEmail,
+        city: newCity,
+        address: newAddress,
+        state: newState,
+        type: userType
+      });
+
+      if (success) {
+        localStorage.setItem('mg_current_user', newName);
+        localStorage.setItem('mg_current_user_email', newEmail);
+        localStorage.setItem('mg_current_user_city', newCity);
+        if (userType === 'dealer') {
+            localStorage.setItem('mg_current_user_address', newAddress);
+            localStorage.setItem('mg_current_user_state', newState);
+        }
+
+        closeModal('profileModal');
+        showToast('✅ Profile updated successfully!');
+        initDashboard();
+      } else {
+        showToast('❌ Failed to update profile details.');
+      }
+    }
+
+    window.logoutUser = function() {
+      if (!confirm('Are you sure you want to logout?')) return;
+      localStorage.removeItem('mg_current_user');
+      localStorage.removeItem('mg_current_user_mobile');
+      localStorage.removeItem('mg_current_user_type');
+      localStorage.removeItem('mg_current_user_email');
+      localStorage.removeItem('mg_current_user_city');
+      showToast('👋 Logged out successfully. Redirecting...');
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1000);
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('show');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function compressImage(file, maxWidth = 800, maxHeight = 800, quality = 0.5) {
+      return new Promise((resolve) => {
+        if (!file.type.match(/image.*/)) {
+          resolve(file);
+          return;
+        }
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (event) => {
+          const img = new Image();
+          img.src = event.target.result;
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            
+            if (width > height) {
+              if (width > maxWidth) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
+              }
+            } else {
+              if (height > maxHeight) {
+                width = Math.round((width * maxHeight) / height);
+                height = maxHeight;
+              }
+            }
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            
+            canvas.toBlob((blob) => {
+              if (blob) {
+                const newFile = new File([blob], file.name.replace(/\.[^/.]+$/, "") + ".jpg", {
+                  type: 'image/jpeg',
+                  lastModified: Date.now()
+                });
+                resolve(newFile);
+              } else {
+                resolve(file);
+              }
+            }, 'image/jpeg', quality);
+          };
+          img.onerror = () => resolve(file);
+        };
+        reader.onerror = () => resolve(file);
+      });
+    }
+
+    window.handleEditPhotoUpload = async function (event) {
+      const files = event.target.files;
+      if (!files || files.length === 0) return;
+      const pc = document.getElementById('editPhotosContainer');
+      const addBtn = pc.lastElementChild;
+
+      const currentPhotosCount = pc.querySelectorAll('img').length;
+      const allowedCount = 15 - currentPhotosCount;
+      if (allowedCount <= 0) {
+        showToast('⚠️ You can only add up to 15 photos!');
+        return;
+      }
+
+      const filesToProcess = Array.from(files).slice(0, allowedCount);
+      if (files.length > allowedCount) {
+        showToast('⚠️ Limit of 15 photos reached. Only first ' + allowedCount + ' will be added.');
+      }
+
+      showToast('⏳ Compressing photos...');
+      
+      const compressedFiles = await Promise.all(filesToProcess.map(f => compressImage(f)));
+
+      for (let i = 0; i < compressedFiles.length; i++) {
+        const file = compressedFiles[i];
+
+        const base64Url = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = error => reject(error);
+          reader.readAsDataURL(file);
+        });
+
+        window.currentEditCarPhotosAdded = true;
+
+        const photoDiv = document.createElement('div');
+        photoDiv.style = "position: relative; width: 80px; height: 80px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border);";
+        photoDiv.innerHTML = `
+          <img src="${base64Url}" style="width: 100%; height: 100%; object-fit: cover;">
+          <button style="position: absolute; top: 0; right: 0; background: #EF4444; color: white; border: none; border-bottom-left-radius: 6px; width: 24px; height: 24px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold;" onclick="this.parentElement.remove(); window.currentEditCarPhotosAdded=true; showToast('Photo deleted'); event.preventDefault();">×</button>
+        `;
+        pc.insertBefore(photoDiv, addBtn);
+      }
+      showToast(compressedFiles.length + ' photo(s) added and compressed.');
+    };
+
+    let activeMobileTab = 'live';
+    function setMobileTab(tab) {
+      activeMobileTab = tab;
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+      });
+      renderMobileListings();
+    }
+
+    function renderMobileListings() {
+      const normalizeMobile = (m) => m ? String(m).replace(/\D/g, '').slice(-10) : '';
+      const currentNorm = normalizeMobile(currentUserMobile);
+      
+      let targetCars = [];
+      if (activeMobileTab === 'live') {
+        targetCars = globalCars.filter(c => c && (!c.is_sold) && (!c.is_deleted) && normalizeMobile(c.listed_by) === currentNorm);
+      } else if (activeMobileTab === 'sold') {
+        targetCars = globalCars.filter(c => c && c.is_sold && normalizeMobile(c.listed_by) === currentNorm);
+      } else if (activeMobileTab === 'deleted') {
+        targetCars = globalCars.filter(c => c && c.is_deleted && !c.is_sold && normalizeMobile(c.listed_by) === currentNorm);
+      }
+      
+      const searchInput = document.getElementById('mobile-search-input');
+      if (searchInput && searchInput.value) {
+        const query = searchInput.value.toLowerCase().trim();
+        targetCars = targetCars.filter(c => {
+          const nameMatch = (c.name || c.title || '').toLowerCase().includes(query);
+          const regMatch = (c.reg_no || '').toLowerCase().includes(query);
+          return nameMatch || regMatch;
+        });
+      }
+      
+      const container = document.getElementById('mobileListingsContainer');
+      if (!container) return;
+      
+      if (targetCars.length === 0) {
+        container.innerHTML = `<div style="text-align: center; padding: 40px 20px; color: #64748B; background: #FFF; border-radius: 16px; border: 1px solid #E2E8F0;">
+          <div style="font-size: 14px; margin-bottom: 12px; font-weight:600;">No listings found.</div>
+          ${activeMobileTab === 'live' ? `<button onclick="window.location.href='sell.html'" style="padding: 8px 16px; background: #1E3A8A; color: #fff; border: none; border-radius: 8px; font-weight: 600; font-size: 12px; cursor:pointer;">+ List Your Car</button>` : ''}
+        </div>`;
+        return;
+      }
+      
+      container.innerHTML = targetCars.map(c => {
+        let statusClass = 'live';
+        let statusText = 'Live';
+        if (c.is_sold) {
+          statusClass = 'sold';
+          statusText = 'Sold';
+        } else if (c.is_deleted) {
+          statusClass = 'deleted';
+          statusText = 'Deleted';
+        }
+        
+        const formatPrice = (p, pN) => {
+          if (pN) return parseInt(pN).toLocaleString('en-IN');
+          if (String(p).includes(',')) return p;
+          if (!isNaN(parseFloat(p)) && parseFloat(p) < 100) return parseFloat(p) * 100000;
+          return p;
+        };
+
+        const pVal = formatPrice(c.price, c.priceN);
+        const priceText = c.isNew ? c.price : '₹ ' + (typeof pVal === 'number' ? (pVal / 100000).toFixed(2) + ' Lakh' : pVal);
+        const kmText = c.km || '15,000 km';
+        const variant = c.variant || 'SX Diesel';
+        const fuel = c.fuel || 'Petrol';
+        
+        const initials = (c.name || 'CAR').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+        const imgHtml = c.image ? 
+          `<img src="${c.image}" alt="${c.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+           <div class="placeholder-initials" style="display:none;">${initials}</div>` : 
+          `<div class="placeholder-initials">${initials}</div>`;
+        
+        let actionsHtml = '';
+        if (activeMobileTab === 'live') {
+          actionsHtml = `
+            <div class="ml-actions">
+              <button class="ml-btn" onclick="openEditModal(${c.id})">Edit</button>
+              <button class="ml-btn" onclick="showEnquiriesModal(${c.id}, '${c.name.replace(/'/g, "\\'")}')">Leads</button>
+              <div style="flex:1; position:relative;">
+                <button class="ml-btn" onclick="toggleMobileMoreMenu(${c.id}, event)" style="width:100%;">More</button>
+                <div id="mobile-more-menu-${c.id}" class="mobile-more-menu" style="display: none; position: absolute; bottom: 100%; right: 0; background: #FFF; border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 10; min-width: 130px; margin-bottom: 6px;">
+                   <div onclick="markAsSoldDirect(${c.id})" style="padding: 10px 12px; font-size: 12px; cursor: pointer; border-bottom: 1px solid #F1F5F9; color: #10B981; font-weight: 600;">✓ Mark Sold</div>
+                   <div onclick="showVisitorDetails(${c.id}, '${c.name.replace(/'/g, "\\'")}')" style="padding: 10px 12px; font-size: 12px; cursor: pointer; border-bottom: 1px solid #F1F5F9; color: #3B82F6; font-weight: 600;">👁 View Views</div>
+                   <div onclick="confirmRemoveListing(${c.id})" style="padding: 10px 12px; font-size: 12px; cursor: pointer; color: #EF4444; font-weight: 600;">🗑 Delete</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        
+        return `
+          <div class="mobile-listing-card">
+            <div class="ml-upper">
+              <div class="ml-img-box">
+                ${imgHtml}
+              </div>
+              <div class="ml-info">
+                <h4>${c.name}</h4>
+                <p class="specs">${c.year} · ${kmText} · ${fuel} · ${variant}</p>
+                <div class="ml-price-row">
+                  <span class="price">${priceText}</span>
+                  <span class="status-pill ${statusClass}">${statusText}</span>
+                </div>
+                <div style="font-size: 11px; color: #64748B; margin-top: 6px; font-weight: 500;">Listed: ${c.created_at ? new Date(c.created_at).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) : (c.listed_on || 'Recently listed')}</div>
+              </div>
+            </div>
+            ${actionsHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleMobileMoreMenu(carId, e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById(`mobile-more-menu-${carId}`);
+      if (!menu) return;
+      const isVisible = menu.style.display === 'block';
+      
+      // Close all other menus first
+      document.querySelectorAll('.mobile-more-menu').forEach(m => m.style.display = 'none');
+      
+      if (!isVisible) {
+        menu.style.display = 'block';
+      }
+    }
+    
+    // Close mobile more menus on click outside
+    document.addEventListener('click', function() {
+      document.querySelectorAll('.mobile-more-menu').forEach(m => m.style.display = 'none');
+    });
+
+    window.onload = function () {
+      if (window.mgDBReady) {
+        window.mgDBReady.then(initDashboard);
+      } else {
+        initDashboard();
+      }
+    };
+  </script>
+
+
+
+  <script>
+    function openTipsModal() {
+      document.getElementById('tipsModal').classList.add('show');
+    }
+
+    async function openWishlistModal() {
+      const container = document.getElementById('wishlistContainer');
+      document.getElementById('wishlistModal').classList.add('show');
+      
+      const wishlistedIds = mgDB.getWishlist();
+      
+      if (!wishlistedIds || wishlistedIds.length === 0) {
+        container.innerHTML = '<div style="padding: 40px; text-align: center; color: var(--muted)">No saved cars yet. Browse our catalog and click "Save"!</div>';
+        return;
+      }
+      
+      const cars = wishlistedIds.map(id => mgDB.getCarById(id)).filter(c => c !== null);
+      
+      let html = `
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 12px 16px; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; background: #fff; font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">
+          <div>Car Details</div>
+          <div style="text-align: center;">Year • Fuel</div>
+          <div style="text-align: center;">Price</div>
+          <div style="text-align: center;">Actions</div>
+        </div>
+      `;
+      
+      html += cars.map(c => {
+        let images = [];
+        if (typeof c.images === 'string') {
+          try { images = JSON.parse(c.images); } catch(e){}
+        } else if (Array.isArray(c.images)) {
+          images = c.images;
+        }
+        const imgHtml = (images && images.length > 0) ? 
+          `<img src="${images[0]}" style="width:120px;height:80px;object-fit:cover;border-radius:8px;" />` : 
+          (c.image ? `<img src="${c.image}" style="width:120px;height:80px;object-fit:cover;border-radius:8px;" />` : 
+          `<div style="width:120px;height:80px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:40px;border-radius:8px;">🚗</div>`);
+          
+        const priceDisp = c.priceN ? (c.priceN / 100000).toFixed(2) + ' Lakh' : c.price;
+        
+        return `
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 16px; border-bottom: 1px solid #e5e7eb; align-items: center; gap: 16px;">
+          <div style="display: flex; gap: 16px; align-items: center;">
+            <div style="flex-shrink: 0; background: #f8fafc; border-radius: 8px;">
+              ${imgHtml}
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <a href="car-detail.html?id=${c.id}" style="font-weight: 700; color: #0f172a; font-size: 15px; text-decoration: none;">${c.name}</a>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #64748b;">
+                <span style="display: flex; align-items: center; gap: 4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> ${c.km || '0'} KM</span>
+              </div>
+              <div style="display: inline-flex; align-items: center; gap: 4px; background: #e0f2fe; color: #0284c7; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; width: fit-content;">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-5.33 4.55-8 8.48-8 11.8A8 8 0 0 0 12 22a8 8 0 0 0 8-8.2c0-3.32-2.67-7.25-8-11.8z"/></svg> ${c.fuel}
+              </div>
+            </div>
+          </div>
+          
+          <div style="text-align: center; display: flex; flex-direction: column; gap: 4px; font-size: 14px;">
+            <div style="font-weight: 600; color: #475569;">${c.year}</div>
+            <div style="color: #64748b;">${c.fuel}</div>
+          </div>
+          
+          <div style="text-align: center; font-size: 15px; font-weight: 800; color: #ea580c;">
+            ₹${priceDisp}
+          </div>
+          
+          <div style="display: flex; justify-content: center;">
+            <button onclick="removeFromWishlist(${c.id})" style="background: transparent; border: 1px solid #fca5a5; color: #ef4444; border-radius: 8px; width: 70px; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; transition: 0.2s;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              <span style="font-size: 11px; font-weight: 600;">Remove</span>
+            </button>
+          </div>
+        </div>
+        `;
+      }).join('');
+      
+      html += `
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 16px 0;">
+          <div style="font-size: 14px; color: #64748b; font-weight: 600;">Total Cars: <span style="color: #ea580c;">${cars.length}</span></div>
+          <button onclick="window.location='buy-cars.html'" style="display: flex; align-items: center; gap: 8px; background: transparent; border: 1.5px solid #f97316; color: #ea580c; font-weight: 600; font-size: 14px; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: 0.2s;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="8" rx="2" ry="2"></rect><path d="M5 11l2-5h10l2 5"></path><circle cx="7" cy="19" r="2"></circle><circle cx="17" cy="19" r="2"></circle></svg>
+            View All Cars
+          </button>
+        </div>
+      `;
+      
+      container.innerHTML = html;
+    }
+    
+    async function removeFromWishlist(carId) {
+      mgDB.toggleWishlist(carId);
+      showToast('❌ Removed from saved list');
+      openWishlistModal(); // refresh
+    }
+
+    function openTotalEnquiriesModal() {
+      const container = document.getElementById('enquiriesListContainer');
+      let html = '';
+      if (!window.userEnquiries || window.userEnquiries.length === 0) {
+        html = '<div style="padding: 20px; text-align: center; color: var(--muted);">You have no active listings to receive enquiries on.</div>';
+      } else {
+        html = window.userEnquiries.map(eq => `
+          <div style="border: 1px solid var(--border); border-radius: 8px; padding: 16px; display: flex; gap: 16px; background: #FAFAFA;">
+            <div style="width: 80px; height: 60px; border-radius: 6px; overflow: hidden; background: #e2e8f0; flex-shrink: 0;">
+              ${eq.carImage ? `<img src="${eq.carImage}" style="width: 100%; height: 100%; object-fit: cover;">` : '<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 24px;">🚗</div>'}
+            </div>
+            <div style="flex: 1;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                <div style="font-weight: 700; color: var(--charcoal); font-size: 15px;">${eq.name}</div>
+                <div style="font-size: 12px; color: var(--muted);">${eq.date}</div>
+              </div>
+              <div style="font-size: 13px; color: var(--primary); font-weight: 600; margin-bottom: 4px;">${eq.carName}</div>
+              <div style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">"${eq.message}"</div>
+              <div style="font-size: 13px; color: var(--charcoal); font-weight: 600; display: flex; align-items: center; gap: 4px;">
+                📞 <a href="tel:${eq.phone.replace(/\\s/g,'')}" style="color: var(--charcoal); text-decoration: none;">${eq.phone}</a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+      container.innerHTML = html;
+      document.getElementById('totalEnquiriesModal').classList.add('show');
+    }
+    function updatePerformanceTrends() {
+      const val = document.getElementById('perf-date-select').value;
+      const vTrend = document.getElementById('viewsTrend');
+      const eTrend = document.getElementById('enquiriesTrend');
+      
+      if (!vTrend || !eTrend) return;
+
+      let multV, multE;
+      if (val === '7days') {
+        multV = 1.186; // +18.6%
+        multE = 1.124; // +12.4%
+      } else if (val === 'thisMonth') {
+        multV = 1.423; // +42.3%
+        multE = 1.281; // +28.1%
+      } else if (val === 'prevMonth') {
+        multV = 0.948; // -5.2%
+        multE = 1.020; // +2.0%
+      }
+
+      const formatTrend = (el, mult) => {
+         const pct = ((mult - 1) * 100).toFixed(1);
+         if (pct >= 0) {
+            el.innerHTML = '^ ' + pct + '%';
+            el.style.color = '#10B981';
+         } else {
+            el.innerHTML = 'v ' + Math.abs(pct) + '%';
+            el.style.color = '#EF4444';
+         }
+      };
+
+      formatTrend(vTrend, multV);
+      formatTrend(eTrend, multE);
+    }
+
+    function downloadTotalEnquiriesPDF() {
+      if (!window.userEnquiries || window.userEnquiries.length === 0) {
+        showToast('⚠️ No enquiries to download.');
+        return;
+      }
+
+      showToast('Generating PDF... Please wait.');
+
+      const imagesToLoad = [
+        { src: 'logo.png', id: 'logo' },
+        { src: 'profile_icon.png', id: 'profile' }
+      ];
+
+      const loadedImages = {};
+      let loadCount = 0;
+      let generateTriggered = false;
+
+      function triggerGenerate() {
+        if (!generateTriggered) {
+          generateTriggered = true;
+          generateTotalPDF(loadedImages);
+        }
+      }
+
+      imagesToLoad.forEach(imgData => {
+        const img = new Image();
+        img.src = imgData.src;
+        img.onload = () => {
+          loadedImages[imgData.id] = img;
+          loadCount++;
+          if (loadCount === imagesToLoad.length) triggerGenerate();
+        };
+        img.onerror = () => {
+          loadCount++;
+          if (loadCount === imagesToLoad.length) triggerGenerate();
+        }
+      });
+      setTimeout(triggerGenerate, 1500);
+
+      function generateTotalPDF(images) {
+        try {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+
+          const pBlue = [15, 43, 110]; // #0f2b6e
+          const pOrange = [249, 115, 22]; // #f97316
+          const tGray = [100, 116, 139]; // #64748b
+
+          // Top right design
+          doc.setFillColor(...pBlue);
+          doc.triangle(180, 0, 210, 0, 210, 30, 'F');
+          doc.setFillColor(...pOrange);
+          doc.triangle(200, 0, 210, 0, 210, 10, 'F');
+
+          const logoImg = images['logo'];
+          const profImg = images['profile'];
+
+          // Header Logo
+          if (logoImg) {
+            const targetWidthMm = 80 * 0.264583;
+            const aspect = logoImg.height / logoImg.width;
+            const targetHeightMm = targetWidthMm * aspect;
+            doc.addImage(logoImg, 'PNG', 14, 15, targetWidthMm, targetHeightMm);
+          }
+
+          // Continuous Orange Line
+          doc.setDrawColor(...pOrange);
+          doc.setLineWidth(0.6);
+          doc.line(14, 32, 105, 32);
+
+          // Title
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(22);
+          doc.setTextColor(...pBlue);
+          doc.text("Total Enquiries Report", 60, 22);
+
+          // Subtitle
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(10);
+          doc.setTextColor(...tGray);
+          doc.text("All leads across your portfolio.", 60, 28);
+
+          // Prepare Rows for AutoTable
+          const rows = [];
+          let index = 1;
+          window.userEnquiries.forEach(eq => {
+            const buyer = eq.name + '\n' + eq.phone;
+            const vehicle = eq.carName;
+            const query = eq.message;
+            const date = eq.date;
+            rows.push([index++, buyer, vehicle, query, date]);
+          });
+
+          // Add Table
+          doc.autoTable({
+            startY: 45,
+            head: [['#', 'Buyer Details', 'Vehicle', 'Query', 'Date']],
+            body: rows,
+            theme: 'grid',
+            headStyles: {
+              fillColor: pBlue,
+              textColor: [255, 255, 255],
+              fontStyle: 'bold',
+              halign: 'left',
+              valign: 'middle'
+            },
+            styles: {
+              fontSize: 9,
+              cellPadding: 6,
+              textColor: [30, 41, 59],
+              lineColor: [226, 232, 240],
+              lineWidth: 0.1
+            },
+            columnStyles: {
+              0: { cellWidth: 10, halign: 'center', fontStyle: 'bold' },
+              1: { cellWidth: 45 },
+              2: { cellWidth: 45 },
+              3: { cellWidth: 'auto' },
+              4: { cellWidth: 30 }
+            },
+            didParseCell: function (data) {
+              if (data.section === 'body' && data.column.index === 1 && data.cell.raw !== '') {
+                data.cell.styles.cellPadding = { top: 6, left: 20, right: 6, bottom: 6 };
+              }
+              if (data.section === 'body' && data.column.index === 0) {
+                data.cell.styles.fontStyle = 'bold';
+                data.cell.styles.textColor = pBlue;
+              }
+            },
+            didDrawCell: function (data) {
+              if (data.section === 'body' && data.column.index === 1 && data.cell.raw && data.cell.raw !== '') {
+                const cy = data.cell.y + (data.cell.height / 2);
+                const cx = data.cell.x + 10;
+                if (profImg) {
+                  doc.addImage(profImg, 'PNG', cx - 7.5, cy - 6.5, 13, 13);
+                }
+              }
+            }
+          });
+
+          // Footer
+          const finalY = doc.lastAutoTable.finalY + 15;
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8);
+          doc.setTextColor(...tGray);
+          doc.text("Note: This report contains all enquiry details received for your vehicle listings.", 105, finalY, { align: "center" });
+
+          const pageHeight = doc.internal.pageSize.height || doc.internal.pageSize.getHeight();
+
+          doc.setDrawColor(...pOrange);
+          doc.setLineWidth(0.5);
+          doc.line(14, pageHeight - 15, 196, pageHeight - 15);
+
+          doc.setFontSize(9);
+          doc.setTextColor(...tGray);
+          doc.text("+91 98765 43210", 25, pageHeight - 8);
+          doc.text("support@marketguru.hp.com", 75, pageHeight - 8);
+
+          doc.setFillColor(...pBlue);
+          doc.rect(140, pageHeight - 15, 70, 15, 'F');
+          doc.setTextColor(255, 255, 255);
+          doc.text("www.marketguru.hp.com", 155, pageHeight - 6);
+
+          doc.save(`Total_Enquiries_Report.pdf`);
+          showToast('✅ PDF Downloaded Successfully');
+        } catch (err) {
+          console.error(err);
+          showToast('❌ Error generating PDF');
+        }
+      }
+    }
+  </script>
+
+  <!-- Premium Benefits Modal -->
+  <div class="modal-overlay" id="benefitsModal" onclick="if(event.target===this) this.classList.remove('show')">
+    <div class="modal-box" style="max-width: 600px; width: 90%; padding: 32px; text-align: left; background: #fff; border-radius: 12px; position: relative;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h3 style="font-size: 22px; font-weight: 800; color: var(--charcoal); margin: 0;">👑 Premium Benefits</h3>
+        <button onclick="document.getElementById('benefitsModal').classList.remove('show')" style="background: transparent; border: none; font-size: 24px; color: var(--muted); cursor: pointer;">&times;</button>
+      </div>
+      
+      <div class="tips-list" style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
+        <div class="tip-item" style="display: flex; align-items: flex-start; gap: 16px; padding: 16px; background: #F8FAFC; border-radius: 8px;">
+          <div class="ti-icon blue-bg" style="width: 40px; height: 40px; border-radius: 50%; background: #EFF6FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" fill="none" stroke="#3B82F6" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div class="ti-text">
+            <div class="ti-title" style="font-weight: 700; color: var(--charcoal); margin-bottom: 4px;">Run Advertisements</div>
+            <div class="ti-sub" style="font-size: 14px; color: var(--muted);">Showcase your dealership with custom banner ads on the homepage.</div>
+          </div>
+        </div>
+        <div class="tip-item" style="display: flex; align-items: flex-start; gap: 16px; padding: 16px; background: #F8FAFC; border-radius: 8px;">
+          <div class="ti-icon green-bg" style="width: 40px; height: 40px; border-radius: 50%; background: #ECFDF5; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" fill="none" stroke="#10B981" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div class="ti-text">
+            <div class="ti-title" style="font-weight: 700; color: var(--charcoal); margin-bottom: 4px;">Feature Your Cars</div>
+            <div class="ti-sub" style="font-size: 14px; color: var(--muted);">Pin your top vehicles directly to the front page for maximum buyer exposure.</div>
+          </div>
+        </div>
+        <div class="tip-item" style="display: flex; align-items: flex-start; gap: 16px; padding: 16px; background: #F8FAFC; border-radius: 8px;">
+          <div class="ti-icon orange-bg" style="width: 40px; height: 40px; border-radius: 50%; background: #FEE2E2; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" fill="none" stroke="#EF4444" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div class="ti-text">
+            <div class="ti-title" style="font-weight: 700; color: var(--charcoal); margin-bottom: 4px;">Increased Visibility</div>
+            <div class="ti-sub" style="font-size: 14px; color: var(--muted);">Boost your listings to the top of search results and get more enquiries.</div>
+          </div>
+        </div>
+      </div>
+      
+      <button style="width: 100%; padding: 14px; background: #25D366; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;" onclick="const dName = localStorage.getItem('mg_current_user') || 'a Dealer'; window.open(`https://wa.me/916351281483?text=${encodeURIComponent('Hello. this is ' + dName + ' and want to explore more premium benefits')}`, '_blank')">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.06-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Contact Us
+      </button>
+    </div>
+  </div>
+
+  <!-- ADVERTISEMENT POPUP OVERLAY -->
+  <div id="adPopupOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:99999; justify-content:center; align-items:center;">
+    <div style="position:relative; max-width:90%; max-height:90%;">
+      <button onclick="closeAdPopup()" style="position:absolute; top:-15px; right:-15px; background:var(--primary); color:#fff; border:none; border-radius:50%; width:35px; height:35px; font-size:18px; cursor:pointer; font-weight:bold; box-shadow:0 2px 10px rgba(0,0,0,0.3); z-index:100000;">&times;</button>
+      <img id="adPopupImg" src="" alt="Advertisement" style="max-width:100%; max-height:90vh; border-radius:10px; box-shadow:0 5px 25px rgba(0,0,0,0.5); display:block; margin:0 auto;">
+    </div>
+  </div>
+
+  <script>
+    function closeAdPopup() {
+      document.getElementById('adPopupOverlay').style.display = 'none';
+      sessionStorage.setItem('mg_dashboard_ad_dismissed', 'true');
+    }
+
+    setTimeout(() => {
+      const userType = localStorage.getItem('mg_current_user_type');
+      if (!userType) return;
+      const isDealer = (userType === 'dealer');
+      
+      if (window.mgDB && typeof mgDB.getAdvertisement === 'function') {
+        const adData = mgDB.getAdvertisement();
+        if (adData && Array.isArray(adData) && !sessionStorage.getItem('mg_dashboard_ad_dismissed')) {
+            const myTarget = isDealer ? 'dealer' : 'individual';
+            // Try to find an ad specifically targeting this user type first
+            let targetAd = adData.find(a => a.target === myTarget);
+            // If none found, fallback to 'all' banner
+            if (!targetAd) {
+                targetAd = adData.find(a => a.target === 'all');
+            }
+            
+            if (targetAd) {
+                document.getElementById('adPopupImg').src = targetAd.image;
+                document.getElementById('adPopupOverlay').style.display = 'flex';
+            }
+        }
+      }
+    }, 1000);
+  </script>
+
+
+<script>
+window.showForgotPassword = function() {
+  const p1 = document.getElementById('panel-login');
+  const p2 = document.getElementById('panel-register');
+  const fp = document.getElementById('panel-forgot');
+  if(p1) p1.style.display = 'none';
+  if(p1) p1.classList.remove('active');
+  if(p2) p2.style.display = 'none';
+  if(p2) p2.classList.remove('active');
+  if(fp) {
+     fp.style.display = 'block';
+     fp.classList.add('active');
+     const step1 = document.getElementById('forgot-step-1');
+     const step2 = document.getElementById('forgot-step-2');
+     if(step1) step1.style.display = 'block';
+     if(step2) step2.style.display = 'none';
+  }
+  const tabs = document.querySelector('.tabs');
+  if(tabs) tabs.style.display = 'none';
+};
+
+window.sendForgotPassword = function() {
+  const mobile = document.getElementById('forgotMobile').value.trim();
+  const email = document.getElementById('forgotEmail').value.trim();
+  if(!mobile || mobile.length < 10) return showToast('Please enter a valid 10-digit mobile number.');
+  if(!email) return showToast('Please enter your registered email address.');
+  
+  fetch('/api/auth/forgot-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mobile: mobile, email: email })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success) {
+       showToast(data.message || 'Temporary password sent to registered email!');
+       document.getElementById('forgot-step-1').style.display = 'none';
+       document.getElementById('forgot-step-2').style.display = 'block';
+    } else {
+       showToast(data.error || 'Failed to send reset email.');
+    }
+  })
+  .catch(e => showToast('Error sending reset request.'));
+};
+
+window.resetPassword = function() {
+  const mobile = document.getElementById('forgotMobile').value.trim();
+  const email = document.getElementById('forgotEmail').value.trim();
+  const tempPwd = document.getElementById('forgotTempPwd').value.trim();
+  const newPwd = document.getElementById('forgotNewPwd').value;
+  const confirmPwd = document.getElementById('forgotConfirmPwd').value;
+  
+  if(!tempPwd || !newPwd || !confirmPwd) return showToast('Please fill all fields.');
+  if(newPwd !== confirmPwd) return showToast('Passwords do not match!');
+  if(newPwd.length < 6) return showToast('New password must be at least 6 characters.');
+  
+  fetch('/api/auth/reset-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mobile: mobile, email: email, temp_password: tempPwd, new_password: newPwd })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success) {
+      showToast('Password reset successfully! You can now login.');
+      window.closeForgotPassword();
+    } else {
+      showToast(data.error || 'Failed to reset password.');
+    }
+  })
+  .catch(e => showToast('Error resetting password.'));
+};
+
+window.closeForgotPassword = function() {
+    const p1 = document.getElementById('panel-login');
+    const p2 = document.getElementById('panel-register');
+    const fp = document.getElementById('panel-forgot');
+    if(fp) { fp.style.display = 'none'; fp.classList.remove('active'); }
+    if(p2) { p2.style.display = 'none'; p2.classList.remove('active'); }
+    if(p1) { p1.style.display = 'block'; p1.classList.add('active'); }
+    
+    const tabs = document.querySelector('.tabs');
+    if(tabs) tabs.style.display = 'flex';
+    if(typeof window.switchTab === 'function') window.switchTab('login');
+  };
+</script>
+
+</body>
+
+</html>
