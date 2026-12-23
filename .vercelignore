@@ -1,26 +1,5 @@
-# Python backend & scripts (not needed for static Vercel deployment)
-*.py
-requirements.txt
-__pycache__/
-*.pyc
-.env
-.env.*
-marketguru_backup.sql
-scripts/
-admin/
-
-# Editor/backup/temp files
-*.orig
-*.bak
-*.codex-backup
-*.locktest
-*.tmp
-temp*
-clean_*.txt
-settings_extract.txt
-*_head.html
-*_head_utf8.html
-test_*.js
-*.md
-.github/
-
+server.js
+package.json
+sw.js
+registerSW.js
+node_modules/

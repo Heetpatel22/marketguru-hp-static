@@ -1,0 +1,185 @@
+{
+  "Success": true,
+  "Message": "Active Featuresdata",
+  "Data": [
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "22",
+      "Text": "Ventilated Seat",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "21",
+      "Text": "360 Degree Camera",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "20",
+      "Text": "New Tyres",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "18",
+      "Text": "Rear ac vents",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "17",
+      "Text": "Sequential cng",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "16",
+      "Text": "Company Tyre",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "15",
+      "Text": "Rear parking sensor ",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "14",
+      "Text": "Adas feature",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "13",
+      "Text": "Alloy wheels",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "12",
+      "Text": "Cruise Control",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "11",
+      "Text": "Double keys",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "9",
+      "Text": "Under company warranty ",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "8",
+      "Text": "Money back guarantee ",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "7",
+      "Text": "Company paint",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "6",
+      "Text": "Non accident chassis ",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "5",
+      "Text": "Guaranteed kilometer ",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "4",
+      "Text": "Spare wheel non used",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "3",
+      "Text": "Push start",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "1",
+      "Text": "Rear parking camera",
+      "Amount": null
+    }
+  ],
+  "result": null,
+  "StatusCode": 0,
+  "error": null,
+  "FrameData": null,
+  "ImageUploadName": null,
+  "status": null,
+  "code": null,
+  "model_error": null
+}

@@ -1,0 +1,104 @@
+{
+  "Success": true,
+  "Message": "Active Fueldata",
+  "Data": [
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "13",
+      "Text": "DIESEL/HYBRID",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "9",
+      "Text": "PETROL HYBRID",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "8",
+      "Text": "CNG (WITHOUT ENTRY)",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "7",
+      "Text": "EV",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "6",
+      "Text": "LPG [OUT FITTED]",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "5",
+      "Text": "LPG [COMPANY FITTED]",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "4",
+      "Text": "CNG WITH ENTRY[OUT FITTED]",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "3",
+      "Text": "CNG WITH ENTRY[COMPANY FITTED]",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "2",
+      "Text": "DIESEL",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "1",
+      "Text": "PETROL",
+      "Amount": null
+    }
+  ],
+  "result": null,
+  "StatusCode": 0,
+  "error": null,
+  "FrameData": null,
+  "ImageUploadName": null,
+  "status": null,
+  "code": null,
+  "model_error": null
+}

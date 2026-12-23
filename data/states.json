@@ -1,0 +1,224 @@
+{
+  "Success": true,
+  "Message": "State data found",
+  "Data": [
+    {
+      "value": null,
+      "label": null,
+      "Value": "33",
+      "Text": "Andaman and Nicobar Islands"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "7",
+      "Text": "Andhra Pradesh"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "8",
+      "Text": "Arunachal Pradesh"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "9",
+      "Text": "Assam"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "10",
+      "Text": "Bihar"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "11",
+      "Text": "Chhattisgarh"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "35",
+      "Text": "Dadra and Nagar Haveli and Daman and Diu"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "37",
+      "Text": "Delhi"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "12",
+      "Text": "Goa"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "1",
+      "Text": "Gujarat"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "13",
+      "Text": "Haryana"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "14",
+      "Text": "Himachal Pradesh"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "38",
+      "Text": "Jammu and Kashmir"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "15",
+      "Text": "Jharkhand"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "16",
+      "Text": "Karnataka"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "17",
+      "Text": "Kerala"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "39",
+      "Text": "Ladakh"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "36",
+      "Text": "Lakshadweep"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "18",
+      "Text": "Madhya Pradesh"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "19",
+      "Text": "Maharashtra"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "20",
+      "Text": "Manipur"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "21",
+      "Text": "Meghalaya"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "22",
+      "Text": "Mizoram"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "23",
+      "Text": "Nagaland"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "24",
+      "Text": "Odisha"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "40",
+      "Text": "Puducherry"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "25",
+      "Text": "Punjab"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "2",
+      "Text": "Rajasthan"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "26",
+      "Text": "Sikkim"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "27",
+      "Text": "Tamil Nadu"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "28",
+      "Text": "Telangana"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "29",
+      "Text": "Tripura"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "30",
+      "Text": "Uttar Pradesh"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "31",
+      "Text": "Uttarakhand"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "32",
+      "Text": "West Bengal"
+    }
+  ],
+  "result": null,
+  "StatusCode": 0,
+  "error": null,
+  "FrameData": null,
+  "ImageUploadName": null,
+  "status": null,
+  "code": null,
+  "model_error": null
+}

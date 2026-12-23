@@ -1,0 +1,41 @@
+{
+  "Success": true,
+  "Message": "Active Vehicledata",
+  "Data": [
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "1",
+      "Text": "Car",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "2",
+      "Text": "Bike and Moped",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "3",
+      "Text": "Tractor",
+      "Amount": null
+    }
+  ],
+  "result": null,
+  "StatusCode": 0,
+  "error": null,
+  "FrameData": null,
+  "ImageUploadName": null,
+  "status": null,
+  "code": null,
+  "model_error": null
+}

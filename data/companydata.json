@@ -1,0 +1,548 @@
+{
+  "Success": true,
+  "Message": "Active company data",
+  "Data": [
+    {
+      "value": null,
+      "label": null,
+      "Value": "81",
+      "Text": "AMPERE"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "74",
+      "Text": "APRILIA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "82",
+      "Text": "ASHOK LEYLAND"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "76",
+      "Text": "ATHER"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "16",
+      "Text": "AUDI"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "68",
+      "Text": "BAJAJ"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "70",
+      "Text": "BENELLI"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "25",
+      "Text": "BMW"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "73",
+      "Text": "BMW MOTORRAD"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "91",
+      "Text": "BUICK"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "22",
+      "Text": "BYD"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "46",
+      "Text": "CAPTAIN TRACTOR"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "14",
+      "Text": "CHEVROLET"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "21",
+      "Text": "CITROEN"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "20",
+      "Text": "DATSUN"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "94",
+      "Text": "DENZA "
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "59",
+      "Text": "DUCATI"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "28",
+      "Text": "EICHER"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "40",
+      "Text": "EICHER TRACTOR"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "45",
+      "Text": "ESCORTS TRACTOR"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "36",
+      "Text": "FARMTRAC"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "90",
+      "Text": "FERRARI"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "18",
+      "Text": "FIAT"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "23",
+      "Text": "FORCE"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "44",
+      "Text": "FORCE TRACTORS"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "19",
+      "Text": "FORD"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "60",
+      "Text": "HARLEY- DAVIDSON "
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "47",
+      "Text": "HERO BIKES"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "43",
+      "Text": "HINDUSTAN TRACTORS"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "9",
+      "Text": "HONDA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "65",
+      "Text": "HONDA BIKE"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "78",
+      "Text": "HUSQVARNA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "2",
+      "Text": "HYUNDAI"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "72",
+      "Text": "INDIAN"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "42",
+      "Text": "INDO FARM"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "84",
+      "Text": "ISUZU"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "24",
+      "Text": "JAGUAR"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "61",
+      "Text": "JAWA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "15",
+      "Text": "JEEP"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "32",
+      "Text": "JOHN DEERE"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "51",
+      "Text": "JOY E-BIKE"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "69",
+      "Text": "KAWASAKI"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "49",
+      "Text": "KEEWAY"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "7",
+      "Text": "KIA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "52",
+      "Text": "KOMAKI EV"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "63",
+      "Text": "KTM"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "39",
+      "Text": "KUBOTA TRACTOR"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "13",
+      "Text": "LAND ROVER"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "31",
+      "Text": "LEXUS"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "5",
+      "Text": "MAHINDRA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "35",
+      "Text": "MAHINDRA TRACTORS"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "1",
+      "Text": "MARUTI SUZUKI"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "89",
+      "Text": "MASERATI"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "17",
+      "Text": "MERCEDES BENZ"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "6",
+      "Text": "MG"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "83",
+      "Text": "MINI COOPER"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "30",
+      "Text": "MITSUBISHI"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "50",
+      "Text": "MOTO GUZZI"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "33",
+      "Text": "NEW HOLLAND"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "12",
+      "Text": "NISSAN"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "92",
+      "Text": "OBEN"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "79",
+      "Text": "OKINAWA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "62",
+      "Text": "OLA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "26",
+      "Text": "PORSCHE"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "41",
+      "Text": "POWERTRAC"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "88",
+      "Text": "PREMIER"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "53",
+      "Text": "PURE EV"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "8",
+      "Text": "RENAULT"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "55",
+      "Text": "REVOLT"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "67",
+      "Text": "ROYAL ENFIELD"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "93",
+      "Text": "SIMPLE "
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "10",
+      "Text": "SKODA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "37",
+      "Text": "SONALIKA TRACTORS"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "64",
+      "Text": "SUZUKI"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "38",
+      "Text": "SWARAJ TRACTOR"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "29",
+      "Text": "TAFE"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "3",
+      "Text": "TATA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "87",
+      "Text": "TESLA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "4",
+      "Text": "TOYOTA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "71",
+      "Text": "TRIUMPH"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "48",
+      "Text": "TVS"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "54",
+      "Text": "ULTRAVIOLATTE"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "75",
+      "Text": "ULTRAVIOLETTE"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "80",
+      "Text": "VESPA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "86",
+      "Text": "VINFAST"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "11",
+      "Text": "VOLKSWAGEN"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "27",
+      "Text": "VOLVO"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "66",
+      "Text": "YAMAHA"
+    },
+    {
+      "value": null,
+      "label": null,
+      "Value": "77",
+      "Text": "YEZDI"
+    }
+  ],
+  "result": null,
+  "StatusCode": 0,
+  "error": null,
+  "FrameData": null,
+  "ImageUploadName": null,
+  "status": null,
+  "code": null,
+  "model_error": null
+}

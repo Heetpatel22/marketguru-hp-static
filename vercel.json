@@ -4,7 +4,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/(.*)\\.(png|jpg|jpeg|webp|svg|ico)",
+      "source": "/(car_images|assets|images)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(css|js)",
+      "source": "/data/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -21,6 +21,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
-

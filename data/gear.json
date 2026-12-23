@@ -1,0 +1,185 @@
+{
+  "Success": true,
+  "Message": "Active Geardata",
+  "Data": [
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "1",
+      "Text": "MT",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "2",
+      "Text": "AT",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "3",
+      "Text": "AMT",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "4",
+      "Text": "IMT",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "5",
+      "Text": "CVT",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "6",
+      "Text": "DCT",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "7",
+      "Text": "DCA",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "8",
+      "Text": "MT 4WD",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "9",
+      "Text": "AT 4WD",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "10",
+      "Text": "AMT 4WD",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "11",
+      "Text": "CVT 4*4",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "12",
+      "Text": "DCT 4*4",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "13",
+      "Text": "DCA 4*4",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "14",
+      "Text": "TURBO MT",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "15",
+      "Text": "TURBO CVT",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "16",
+      "Text": "DSG",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "17",
+      "Text": "TURBO DSG",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "18",
+      "Text": "TURBO AT",
+      "Amount": null
+    },
+    {
+      "baseUrl": "http://localhost:44312",
+      "localUrl": "http://localhost:44312",
+      "key": "rzp_live_T4dB8Zi4WHEqBR",
+      "secret": "SisIhkFua4DoaJx6uqUIqvoo",
+      "Value": "19",
+      "Text": "TURBO DCT",
+      "Amount": null
+    }
+  ],
+  "result": null,
+  "StatusCode": 0,
+  "error": null,
+  "FrameData": null,
+  "ImageUploadName": null,
+  "status": null,
+  "code": null,
+  "model_error": null
+}
